@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Premier Cutts Demo</title>
-<link rel="icon" id="favSm" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" id="favLg" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" id="favSm" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="icon" id="favLg" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <meta name="apple-mobile-web-app-title" content="Premier Cutts">
 <meta name="theme-color" content="#090B12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -615,7 +615,7 @@ const isDaytime=()=>{const hr=new Date().getHours();return hr>=7&&hr<19};
 const todayKey=()=>new Date().toDateString();
 let day=isDaytime();
 try{const saved=JSON.parse(localStorage.getItem("pc-theme2")||"null");if(saved&&saved.date===todayKey())day=saved.mode==="light"}catch(e){}
-const setMode=()=>{document.documentElement.classList.toggle("light",day);try{$("favSm").href=day?"favicon-light-32.png":"favicon-32.png";$("favLg").href=day?"icon-light-192.png":"icon-192.png"}catch(e){}$("mode").textContent=day?"☾":"☀";$("mode").setAttribute("aria-label",day?"Switch to night theme":"Switch to day theme")};
+const setMode=()=>{document.documentElement.classList.toggle("light",day);try{$("favSm").href=day?"favicon-light-32.png?v=2":"favicon-32.png?v=2";$("favLg").href=day?"icon-light-192.png?v=2":"icon-192.png?v=2"}catch(e){}$("mode").textContent=day?"☾":"☀";$("mode").setAttribute("aria-label",day?"Switch to night theme":"Switch to day theme")};
 $("mode").onclick=()=>{day=!day;setMode();try{localStorage.setItem("pc-theme2",JSON.stringify({date:todayKey(),mode:day?"light":"dark"}))}catch(e){}};
 setMode();
 requestAnimationFrame(()=>document.documentElement.classList.add("ready"));
