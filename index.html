@@ -568,12 +568,12 @@ const PRICES=[["Men's Regular Haircut",40],["Men's Haircut and Beard",50],["Seni
 const SVC_IMG=["c09","c04","c18","c03","c30","c15","c16"];
 const MARKED=new Set(["c13","c16","c26"]); // already carry the Premier Cutts mark
 const STYLES=["All Cuts","Fades","Beard Work","Textured Cuts","Classic Styles","Hot Towel Shaves","Kids","Seniors"];
-const SHOTS=[["c31","Curly top & mid skin fade","Fades"],["c32","Curly top & sharp lineup","Fades"],["c09","Drop fade","Fades"],["c10","Burst fade","Fades"],["c20","High skin fade","Fades"],["c21","Mid to high skin fade","Fades"],["c14","High top fade","Fades"],["c06","Skin fade","Fades"],["c17","High top","Fades"],["c22","Curly drop fade","Fades"],
+const SHOTS=[["c35","Flat top","Seniors"],["c31","Curly top & mid skin fade","Fades"],["c32","Curly top & sharp lineup","Fades"],["c09","Drop fade","Fades"],["c10","Burst fade","Fades"],["c20","High skin fade","Fades"],["c21","Mid to high skin fade","Fades"],["c14","High top fade","Fades"],["c06","Skin fade","Fades"],["c17","High top","Fades"],["c22","Curly drop fade","Fades"],
 ["c26","Textured crop & beard","Beard Work"],["c27","Skin fade & beard","Beard Work"],["c04","Lineup & beard","Beard Work"],["c16","Razor lineup & beard","Beard Work"],["c08","Braids & beard","Beard Work"],
 ["c01","Curly burst fade","Textured Cuts"],["c24","Twisted locs & taper","Textured Cuts"],["c05","Locs & taper","Textured Cuts"],["c13","Locs razor taper","Textured Cuts"],["c15","Braids & hard part","Textured Cuts"],["c25","Waves & taper","Textured Cuts"],
 ["c28","Slick back & side part","Classic Styles"],["c07","Low taper, textured top","Classic Styles"],
 ["c30","Straight razor shave","Hot Towel Shaves"],["c29","Hot towel & steam","Hot Towel Shaves"],
-["c03","Star design","Kids"],["c23","Braids & fade","Kids"],["c11","Kids crop & part","Kids"],["c18","Senior cut & beard","Seniors"],["c34","Flat top","Seniors"]];
+["c03","Star design","Kids"],["c23","Braids & fade","Kids"],["c11","Kids crop & part","Kids"],["c18","Senior cut & beard","Seniors"]];
 const SOCIALS=[
  {name:"Premier Cutts",handle:"@premiercutts22 · YouTube",about:"Barbering, cut breakdowns and clipper reviews.",img:"c07",cls:"yt",cta:"Subscribe",url:"https://www.youtube.com/@premiercutts22?sub_confirmation=1",watch:"https://www.youtube.com/@premiercutts22/videos",badge:"#FF0033"},
  {name:"PremierReviewer",matrix:1,handle:"@PremierReviewer · YouTube",about:"Tech, gear and desk setups.",img:"c02",cls:"yt",cta:"Subscribe",url:"https://www.youtube.com/@PremierReviewer?sub_confirmation=1",watch:"https://www.youtube.com/@PremierReviewer/videos",badge:"#FF0033"},
@@ -731,7 +731,7 @@ const QS=[
 function pick(a){
   const beard=a.beard==="yes";
   if(a.who==="kid"){if(a.hair==="locs")return["c23","Braids & fade",3,"Kids"];if(a.look==="texture"||a.look==="clean")return["c03","Fade with a design",3,"Kids"];return["c11","Kids crop & part",3,"Kids"]}
-  if(a.who==="senior"){if(beard)return["c18","Senior cut & beard",2,"Seniors"];return["c34","Flat top",2,"Seniors"]}
+  if(a.who==="senior"){if(beard)return["c18","Senior cut & beard",2,"Seniors"];return["c35","Flat top",2,"Seniors"]}
   if(a.hair==="locs")return beard?["c16","Razor lineup & beard",6,"Textured Cuts"]:["c13","Locs razor taper",5,"Textured Cuts"];
   if(a.hair==="thin")return beard?["c27","Skin fade & beard",1,"Beard Work"]:["c20","High skin fade",0,"Fades"];
   const s=beard?1:0;
