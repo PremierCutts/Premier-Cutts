@@ -319,6 +319,23 @@ body.fslock{overflow:hidden}
 .rvleave h3{margin:0 0 4px;font-size:19px}.rvleave p{margin:0}
 .gbtn{display:inline-flex;align-items:center;gap:8px}
 .rvleave .stars{font-size:18px;color:var(--teal);letter-spacing:2px}
+/* clipper picker (My Gear) */
+.cpk{margin:18px 0 26px;border-radius:20px;padding:2px;background:linear-gradient(120deg,#12D6D0,#245BFF,#8B35D6)}
+.cpk-in{border-radius:18px;background:var(--panel);padding:clamp(18px,3vw,28px)}
+.cpk h2{margin:0 0 4px}.cpk .q{margin-top:18px}.cpk .q h3{font-size:16px;margin:0 0 8px}.cpk .q h3 span{color:var(--teal);margin-right:6px}
+.cpk .opts{display:flex;flex-wrap:wrap;gap:8px}
+.cpk .opts .chip.on{background:linear-gradient(90deg,#12D6D0,#245BFF,#8B35D6);color:#fff!important;font-weight:600;text-shadow:0 1px 2px rgba(9,11,18,.45)}
+.cpk-res{margin-top:22px;display:grid;gap:10px}
+.cpk-top{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;padding:16px;border-radius:16px;border:1px solid var(--teal);background:linear-gradient(90deg,rgba(18,214,208,.10),rgba(139,53,214,.10));box-shadow:0 0 18px rgba(18,214,208,.18)}
+.cpk-top .im{aspect-ratio:1;border-radius:12px;background:#fff;overflow:hidden;display:grid;place-items:center}
+.cpk-top .im img{width:100%;height:100%;object-fit:contain}.cpk-top .im svg{width:54px;height:54px;color:#8B35D6}
+.cpk-top .lbl{font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.cpk-top h3{margin:2px 0 6px;font-size:20px}.cpk-top p{margin:0 0 10px}
+.cpk .tag{display:inline-block;margin:0 6px 6px 0;padding:3px 10px;border-radius:999px;font:600 11px Inter;border:1px solid var(--line);color:var(--mute)}
+.cpk .tag.kit{border-color:#12D6D0;color:var(--teal)}
+.cpk-alt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--line)}
+.cpk-alt b{display:block;font-size:15px}.cpk-alt span{color:var(--mute);font-size:13px}
+@media(max-width:480px){.cpk-top{grid-template-columns:1fr}.cpk-top .im{max-width:160px}}
 /* booking */
 .book{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start}
 @media(max-width:760px){.book{grid-template-columns:1fr}}
@@ -516,6 +533,13 @@ footer .row{justify-content:center;margin:12px 0 16px}
 <section class="page" id="p-gear"><div class="band">
   <h1>My gear</h1>
   <p class="mute" style="max-width:620px">The tools on my station every day, plus the clippers I've been testing for the channel. Tap through to Amazon to check today's price.</p>
+  <div class="cpk" id="picker"><div class="cpk-in">
+    <p class="eyebrow" style="color:var(--teal);margin:0">Clipper picker</p>
+    <h2>Which clipper should I buy?</h2>
+    <p class="mute small" style="margin:0">Three quick taps and I'll point you to a clipper from my own kit or one I've tested on the channel.</p>
+    <div id="cpkQ"></div>
+    <div class="cpk-res" id="cpkRes" aria-live="polite"></div>
+  </div></div>
   <div class="chips" id="gchips"></div>
   <div class="gview"><button class="chip on" data-kit="all" type="button">Everything</button><button class="chip" data-kit="1" type="button">In my kit</button><button class="chip" data-kit="0" type="button">Tested on the channel</button></div>
   <div class="ggrid" id="gear"></div>
@@ -950,6 +974,35 @@ $("pform").onsubmit=e=>{e.preventDefault();
 };
 // YouTube QR (drawn in the page; falls back to the Subscribe button if the library can't load)
 try{if(window.QRCode)new QRCode($("ytqr"),{text:"https://www.youtube.com/@premiercutts22",width:208,height:208,colorDark:"#0B0A14",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});else $("ytqr").closest(".qr").querySelector(".ytqr").style.display="none"}catch(e){}
+// Clipper picker: scores Carlos's own clippers/trimmers (GEAR indexes) against three answers
+(function(){
+const box=document.getElementById("cpkQ");if(!box||typeof GEAR==="undefined")return;
+const Q=[["who","Who's doing the cutting?",[["home","Me, at home"],["learn","I'm learning to cut"],["pro","I'm a working barber"]]],
+ ["want","What matters most?",[["cordless","Cordless freedom"],["corded","Power that never dies"],["budget","Keeping it affordable"]]],
+ ["job","What will you use it for most?",[["fade","Fades & blending"],["bulk","Taking off bulk"],["detail","Line-ups & details"]]]];
+// [GEAR index, tags]
+const P=[[0,"pro learn cordless fade"],[2,"pro corded bulk"],[3,"pro learn cordless detail"],[21,"learn pro cordless corded fade bulk"],
+ [22,"pro cordless fade"],[23,"pro cordless fade"],[24,"pro cordless corded bulk fade"],[25,"pro learn cordless corded fade"],
+ [26,"learn home cordless detail"],[27,"home learn budget cordless fade"],[28,"home budget cordless detail"],[29,"home learn budget cordless detail"],
+ [30,"home budget cordless bulk fade"],[31,"home learn budget cordless fade bulk"],[32,"home budget corded bulk"],[9,"home learn cordless detail"]];
+const W={who:3,want:2,job:2},A={};
+const WHY={home:"easy to use at home",learn:"a good one to learn on",pro:"built for all-day shop work",cordless:"cordless",corded:"can run plugged in",budget:"budget-friendly",fade:"great for fades and blending",bulk:"takes off bulk",detail:"made for line-ups and detail work"};
+const CLIP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="8" width="10" height="13" rx="3"/><path d="M7 8V4M10.3 8V4M13.7 8V4M17 8V4M12 12v3"/></svg>';
+const name=g=>(g[0]?g[0]+" ":"")+g[1];
+const tags=g=>(g[5]?'<span class="tag kit">In my kit</span>':'<span class="tag">Tested on the channel</span>')+(g[3]?`<span class="tag">${g[3]}</span>`:"");
+box.innerHTML=Q.map(([k,t,o],i)=>`<div class="q"><h3><span>${i+1}</span>${t}</h3><div class="opts" role="group" aria-label="${t}">${o.map(([v,l])=>`<button type="button" class="chip" data-q="${k}" data-v="${v}" aria-pressed="false">${l}</button>`).join("")}</div></div>`).join("");
+box.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;A[b.dataset.q]=b.dataset.v;
+  box.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});show()});
+function show(){
+  const res=document.getElementById("cpkRes");if(Object.keys(A).length<3){res.innerHTML=`<p class="mute small" style="margin:0">${3-Object.keys(A).length} more tap${Object.keys(A).length===2?"":"s"} to see my pick.</p>`;return}
+  const ranked=P.map(([i,t])=>{const tg=t.split(" ");let sc=0;for(const k in A)if(tg.includes(A[k]))sc+=W[k];sc+=GEAR[i][5]?.5:0;return{g:GEAR[i],tg,sc}}).sort((a,b)=>b.sc-a.sc);
+  const [top,...rest]=ranked,why=Object.values(A).filter(v=>top.tg.includes(v)).map(v=>WHY[v]);
+  res.innerHTML=`<div class="cpk-top"><div class="im">${top.g[6]?`<img src="${top.g[6]}" alt="${name(top.g)}">`:CLIP}</div><div><span class="lbl">My pick for you</span><h3>${name(top.g)}</h3>${tags(top.g)}<p class="mute small">${why.length?why.join(", ").replace(/^./,c=>c.toUpperCase())+".":"A solid all-rounder from my station."}</p><a class="btn sm" href="${top.g[4]}" target="_blank" rel="noopener sponsored">Check today's price ›</a></div></div>`+
+   rest.slice(0,2).map(r=>`<div class="cpk-alt"><div><b>${name(r.g)}</b><span>Also worth a look · ${r.g[5]?"in my kit":"tested on the channel"}</span></div><a class="btn ghost sm" href="${r.g[4]}" target="_blank" rel="noopener sponsored">View</a></div>`).join("");
+}
+show();
+})();
+
 }
 
 // This week's hours: alternates two schedules every week (Florida time), closed first Monday of each month
