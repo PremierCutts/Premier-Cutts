@@ -436,6 +436,38 @@ footer .row{justify-content:center;margin:12px 0 16px}
 .closer p{color:#C9C7D8;margin:0 auto 18px;max-width:480px}
 .closer .row{justify-content:center;margin:0}
 .closer .btn.ghost{color:#F5F5F7;border-color:#F5F5F7;background:transparent}
+/* flip price cards */
+.svcs .flip{perspective:1100px;aspect-ratio:4/5}
+.flip .fin{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .fin{transform:rotateY(180deg)}
+.flip .face,.flip .back{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;cursor:pointer}
+.flip .face{aspect-ratio:auto}
+.flip.on .face,.flip:not(.on) .back{pointer-events:none}
+.fhint{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:999px;background:rgba(8,7,15,.65);color:#F5F5F7;font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.flip .back{transform:rotateY(180deg);display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;cursor:default;background:radial-gradient(circle at 0% 0%,rgba(18,214,208,.28),transparent 50%),radial-gradient(circle at 100% 100%,rgba(139,53,214,.45),transparent 55%),#0D0E19;border:1px solid rgba(18,214,208,.45);color:#F5F5F7}
+.back .bh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.back .bh b{font:600 17px/1.15 Oswald,sans-serif;text-transform:uppercase}
+.back .bh span{font:700 24px Oswald,sans-serif;color:#F06BEE}
+.bthumbs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bthumbs img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid rgba(245,245,247,.15)}
+.back .btn{width:100%}
+.brow{display:flex;justify-content:space-between;align-items:center}
+.back .lnk{border:0;background:none;color:#12D6D0;font:700 12.5px Inter;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;padding:6px 2px;min-height:36px}
+.back [data-back]{font-size:20px;color:#F5F5F7;width:36px}
+/* review dots */
+.rvdots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.rvdots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--line);cursor:pointer;transition:width .3s,background .3s}
+.rvdots button.on{width:24px;background:var(--grad)}
+.rvdots button::before{content:"";display:block;margin:-12px;width:32px;height:32px}
+/* stat pop */
+.stats b.pop{animation:spop .5s ease}
+@keyframes spop{50%{transform:scale(1.18)}}
+/* floating Book button (desktop) + glowing Book tab (phone) */
+.fab{position:fixed;right:24px;bottom:24px;z-index:25;display:flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;background:linear-gradient(120deg,#12D6D0,#245BFF,#8B35D6);color:#fff;font:800 14px Inter;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 30px rgba(139,53,214,.55),0 0 0 1px rgba(255,255,255,.2) inset;opacity:0;transform:translateY(20px) scale(.95);pointer-events:none;transition:opacity .3s,transform .3s}
+.pasthero .fab{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:1000px){.fab{display:none}.pasthero .tabs .bk i{animation:bkglow 2s ease-in-out 3}}
+@keyframes bkglow{50%{box-shadow:0 0 0 6px rgba(18,214,208,.35),0 0 28px rgba(18,214,208,.8)}}
+@media(prefers-reduced-motion:reduce){.flip .fin{transition:none}.pasthero .tabs .bk i{animation:none}}
 </style>
 </head>
 <body>
@@ -470,10 +502,10 @@ footer .row{justify-content:center;margin:12px 0 16px}
       <p>Fades, line ups, beard work and classic cuts, done right at Sir Cutz Barbershop in Boynton Beach. Every cut on this site came out of my chair.</p>
       <div class="row"><a class="btn" href="#book">Book a cut ›</a><a class="btn ghost" href="#haircuts">Explore haircuts</a></div>
       <ul class="stats" aria-label="Quick facts">
-        <li><b>30+</b><span>Years behind the chair</span></li>
-        <li><b>11</b><span>Age at first clippers</span></li>
-        <li><b>5.0★</b><span>Sir Cutz on Booksy</span></li>
-        <li><b>2</b><span>YouTube channels</span></li>
+        <li><b data-to="30" data-suf="+">30+</b><span>Years behind the chair</span></li>
+        <li><b data-to="11">11</b><span>Age at first clippers</span></li>
+        <li><b data-to="5" data-dec="1" data-suf="★">5.0★</b><span>Sir Cutz on Booksy</span></li>
+        <li><b data-to="2">2</b><span>YouTube channels</span></li>
       </ul>
     </div>
     <div class="ph" id="heroPh"><img id="heroImg" src="img/hero4.jpg" alt="Carlos Peguero finishing a client's low taper fade and beard"></div>
@@ -490,7 +522,7 @@ footer .row{justify-content:center;margin:12px 0 16px}
   <div class="band reveal">
     <p class="eyebrow" style="color:var(--teal)">Services &amp; prices</p>
     <h2>Pick your cut</h2>
-    <p class="mute">Every photo is Carlos's own work. Tap a service to book it.</p>
+    <p class="mute">Every photo is Carlos's own work. Tap a card to see more and book it.</p>
     <div class="svcs" id="prices-home"></div>
     <div class="pmenu" id="pmenu">
       <div class="pmh"><img src="logo-night.png?v=2" alt="Premier Cutts" class="pml ln"><img src="logo-day.png?v=2" alt="" class="pml ld"><div><p class="eyebrow" style="color:var(--teal)">Premier Cutts · Barbershop</p><h3>Price list</h3><span class="rule"></span></div></div>
@@ -870,7 +902,29 @@ function book(){
   $("bnote").textContent=st.svc===null?"Opens Booksy, where you pick your day and time.":`On Booksy, choose "${PRICES[st.svc][0]}" with Carlos, then pick your time.`;
 }
 $("svc").onclick=e=>{const b=e.target.closest("[data-i]");if(b){st.svc=+b.dataset.i;book()}};
-$("prices-home").onclick=e=>{const a=e.target.closest("[data-b]");if(a){st.svc=+a.dataset.b;book()}};
+// flip cards: front = the cut, back = more of Carlos's work in that style + Book button
+{const SVC_STYLE=["Fades","Beard Work","Seniors","Kids","Hot Towel Shaves","Classic Styles","Beard Work"];
+ const ph=$("prices-home");
+ [...ph.children].forEach((a,i)=>{
+  const sty=SVC_STYLE[i],more=SHOTS.filter(x=>x[2]===sty&&x[0]!==SVC_IMG[i]).slice(0,3);
+  const w=document.createElement("div");w.className="flip";w.dataset.i=i;
+  a.removeAttribute("href");a.removeAttribute("data-b");a.classList.add("face");a.setAttribute("role","button");a.tabIndex=0;a.setAttribute("aria-label",`${PRICES[i][0]}, $${PRICES[i][1]}. Tap to see more`);
+  a.insertAdjacentHTML("beforeend",'<span class="fhint" aria-hidden="true">↻ Tap</span>');
+  w.innerHTML=`<div class="fin"></div>`;w.firstChild.appendChild(a);
+  w.firstChild.insertAdjacentHTML("beforeend",`<div class="back" aria-hidden="true"><div class="bh"><b>${PRICES[i][0]}</b><span>$${PRICES[i][1]}</span></div>
+   <div class="bthumbs">${more.map(m=>`<img src="img/${m[0]}.jpg" alt="${m[1]} by Carlos P." loading="lazy">`).join("")||'<span class="mute small">More photos coming soon</span>'}</div>
+   <a class="btn sm" href="#book" data-b="${i}">Book this ›</a>
+   <div class="brow"><button type="button" class="lnk" data-more="${sty}">See more ${sty==="Hot Towel Shaves"?"shaves":"like this"}</button><button type="button" class="lnk" data-back aria-label="Flip back">↺</button></div></div>`);
+  ph.insertBefore(w,ph.children[i]);
+ });
+ const flip=(w,on)=>{w.classList.toggle("on",on);w.querySelector(".back").setAttribute("aria-hidden",!on);w.querySelector(".face").setAttribute("aria-hidden",on)};
+ ph.onclick=e=>{
+  const bk=e.target.closest("a[data-b]");if(bk){st.svc=+bk.dataset.b;book();return}
+  const mo=e.target.closest("[data-more]");if(mo){filter=mo.dataset.more;gallery();location.hash="haircuts";return}
+  const w=e.target.closest(".flip");if(!w)return;
+  if(e.target.closest("[data-back]")){flip(w,false);return}
+  if(e.target.closest(".face")){ph.querySelectorAll(".flip.on").forEach(o=>o!==w&&flip(o,false));flip(w,true)}};
+ ph.onkeydown=e=>{const f=e.target.closest(".face");if(f&&(e.key==="Enter"||e.key===" ")){e.preventDefault();f.click()}};}
 book();
 // latest uploads (YouTube "uploads" playlist always starts with the newest video)
 const CHANNELS=[{name:"Premier Cutts",list:"UUVlyRAmexPJbs5IeuSKmzbQ",handle:"premiercutts22",poster:"img/hero3.jpg"},{name:"PremierReviewer",list:"UU45xtErBG0wjyBSNTtVlSCw",handle:"PremierReviewer",poster:"img/portrait2.jpg"}];
@@ -1182,6 +1236,42 @@ show();
 // brands band: copy email
 (function(){const b=document.getElementById("brandCopy");if(!b)return;b.onclick=async()=>{const o=document.getElementById("brandCopied");try{await navigator.clipboard.writeText("PremierCutProduction@gmail.com");o.textContent="Email copied."}catch(e){o.textContent="Select the address above to copy it."}}})();
 </script>
-<script src="i18n.js?v=1"></script>
+<script>
+(function(){
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// 1) stats count up when they scroll into view
+const nums=document.querySelectorAll(".stats b[data-to]");
+if(!RM&&"IntersectionObserver" in window){
+  nums.forEach(b=>b.textContent=(b.dataset.dec?"0.0":"0")+(b.dataset.suf||""));
+  const so=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;so.unobserve(en.target);
+    const b=en.target,to=+b.dataset.to,dec=+(b.dataset.dec||0),suf=b.dataset.suf||"",t0=performance.now(),D=1400;
+    (function tick(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(tick);else b.classList.add("pop")})(t0);
+  }),{threshold:.6});nums.forEach(b=>so.observe(b));}
+// 2) reviews: dots + gentle auto-advance (stops once someone swipes or taps)
+const tr=document.getElementById("rvtrack");
+if(tr&&tr.children.length){
+  const cards=[...tr.children],dots=document.createElement("div");dots.className="rvdots";
+  dots.innerHTML=cards.map((_,i)=>`<button type="button" aria-label="Review ${i+1}"></button>`).join("");
+  tr.after(dots);const db=[...dots.children];
+  const at=()=>Math.round(tr.scrollLeft/(cards[0].offsetWidth+16));
+  const mark=()=>{const i=Math.min(at(),cards.length-1);db.forEach((d,j)=>d.classList.toggle("on",j===i))};
+  const go=i=>tr.scrollTo({left:i*(cards[0].offsetWidth+16),behavior:RM?"auto":"smooth"});
+  tr.addEventListener("scroll",()=>requestAnimationFrame(mark),{passive:true});mark();
+  dots.onclick=e=>{const i=db.indexOf(e.target);if(i>=0){stop();go(i)}};
+  let timer=null,vis=false,user=false;
+  const stop=()=>{user=true;clearInterval(timer);timer=null};
+  ["pointerdown","touchstart","wheel","keydown"].forEach(ev=>tr.addEventListener(ev,stop,{passive:true}));
+  document.getElementById("rvp").addEventListener("click",stop);document.getElementById("rvn").addEventListener("click",stop);
+  const run=()=>{if(RM||user||!vis||timer)return;timer=setInterval(()=>{const max=tr.scrollWidth-tr.clientWidth-4;go(tr.scrollLeft>=max?0:at()+1)},4500)};
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)run();else{clearInterval(timer);timer=null}},{threshold:.5}).observe(tr);}
+// 3) floating Book button once you're past the top section (desktop), glowing Book tab (phone)
+const fab=document.createElement("a");fab.className="fab";fab.href="#book";fab.innerHTML='<span aria-hidden="true">✂</span> Book a cut';document.body.appendChild(fab);
+const hero=document.querySelector("#p-home .hero");let past=false;
+const upd=()=>{const onBook=(location.hash||"#home")==="#book";document.body.classList.toggle("pasthero",past&&!onBook)};
+if(hero)new IntersectionObserver(es=>{past=!es[0].isIntersecting;upd()},{threshold:0}).observe(hero);
+addEventListener("hashchange",()=>{setTimeout(()=>{const r=hero.getBoundingClientRect();past=!(r.height&&r.bottom>0);upd()},60)});
+})();
+</script>
+<script src="i18n.js?v=2"></script>
 </body>
 </html>

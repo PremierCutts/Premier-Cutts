@@ -15,6 +15,7 @@ const ES={
 "Book Carlos at Sir Cutz Barbershop on Booksy, or call the shop.":"Reserva con Carlos en Sir Cutz Barbershop por Booksy, o llama a la barbería.",
 "Book your cut ›":"Reserva tu corte ›","Call 561-509-6635":"Llama al 561-509-6635",
 "Holidays fill up fast. Book early and book often ›":"Las fiestas se llenan. Reserva temprano y seguido ›","Close announcement":"Cerrar anuncio",
+"↻ Tap":"↻ Toca","Book this ›":"Reservar este ›","See more like this":"Ver más así","See more shaves":"Ver más afeitados","Flip back":"Voltear","More photos coming soon":"Más fotos pronto",
 // navigation & header
 "Home":"Inicio","Haircuts":"Cortes","My Gear":"Mi equipo","Book a Cut":"Reservar","Work With Me":"Trabaja conmigo",
 "Book":"Reservar","More":"Más","My Gear, Podcast + more":"Mi equipo, Podcast y más","Book a cut":"Reservar corte","Book a cut ›":"Reservar corte ›",
@@ -32,7 +33,7 @@ const ES={
 "Clipper & trimmer reviews":"Reseñas de máquinas y trimmers","In-shop product testing":"Pruebas de producto en la barbería","YouTube + Instagram":"YouTube + Instagram","Every sponsorship disclosed":"Todo patrocinio se declara",
 "Email me ›":"Escríbeme ›","How I work with brands":"Cómo trabajo con marcas","Business inquiries":"Consultas de negocios","Copy email":"Copiar email","Email copied.":"Email copiado.","Select the address above to copy it.":"Selecciona la dirección de arriba para copiarla.",
 // services & prices
-"Services & prices":"Servicios y precios","Every photo is Carlos's own work. Tap a service to book it.":"Cada foto es trabajo de Carlos. Toca un servicio para reservarlo.",
+"Services & prices":"Servicios y precios","Every photo is Carlos's own work. Tap a card to see more and book it.":"Cada foto es trabajo de Carlos. Toca una tarjeta para ver más y reservar.",
 "Men's Regular Haircut":"Corte regular de caballero","Men's Haircut and Beard":"Corte de caballero y barba","Senior Haircut":"Corte para mayores","Kids Haircut":"Corte para niños","Hot Towel Shave":"Afeitado con toalla caliente","Lineup":"Lineup","Lineup with Beard":"Lineup con barba",
 "Photo coming soon":"Foto próximamente","Premier Cutts · Barbershop":"Premier Cutts · Barbería","Price list":"Lista de precios",
 "Sir Cutz Barbershop · 558 E Woolbright Rd, Boynton Beach.":"Sir Cutz Barbershop · 558 E Woolbright Rd, Boynton Beach.","Book online on Booksy, or call the shop at":"Reserva en línea en Booksy o llama a la barbería al",
