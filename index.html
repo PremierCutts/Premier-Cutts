@@ -336,6 +336,19 @@ body.fslock{overflow:hidden}
 .cpk-alt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--line)}
 .cpk-alt b{display:block;font-size:15px}.cpk-alt span{color:var(--mute);font-size:13px}
 @media(max-width:480px){.cpk-top{grid-template-columns:1fr}.cpk-top .im{max-width:160px}}
+/* rebook helper (Book page) */
+.rbk{border-radius:20px;padding:2px;background:linear-gradient(120deg,#8B35D6,#245BFF,#12D6D0)}
+.rbk-in{border-radius:18px;background:var(--panel);padding:clamp(18px,3vw,28px)}
+.rbk h2{margin:0 0 4px}.rbk .q{margin-top:18px}.rbk .q h3{font-size:16px;margin:0 0 8px}.rbk .q h3 span{color:var(--teal);margin-right:6px}
+.rbk .opts{display:flex;flex-wrap:wrap;gap:8px}
+.rbk .opts .chip.on{background:linear-gradient(90deg,#12D6D0,#245BFF,#8B35D6);color:#fff!important;font-weight:600}
+.rbk input[type=date]{max-width:220px;margin:0}
+.rbk-res{margin-top:22px}
+.rbk-card{padding:18px;border-radius:16px;border:1px solid var(--teal);background:linear-gradient(90deg,rgba(18,214,208,.10),rgba(139,53,214,.10));box-shadow:0 0 18px rgba(18,214,208,.18)}
+.rbk-card .lbl{font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.rbk-card .big{font:700 clamp(26px,6vw,34px) Oswald,sans-serif;margin:4px 0 2px;letter-spacing:.02em}
+.rbk-card p{margin:0 0 12px}
+.rbk-card .row{margin:0}
 /* booking */
 .book{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start}
 @media(max-width:760px){.book{grid-template-columns:1fr}}
@@ -599,7 +612,13 @@ footer .row{justify-content:center;margin:12px 0 16px}
       <p class="small mute" id="bnote" style="margin:10px 0 0">Opens Booksy, where you pick your day and time.</p>
     </aside>
   </div>
-</div></section>
+</div><div class="band" id="rebook" style="padding-top:0"><div class="rbk"><div class="rbk-in">
+    <p class="eyebrow" style="color:var(--teal);margin:0">Stay sharp</p>
+    <h2>When should I come back?</h2>
+    <p class="mute small" style="margin:0">Tell me your cut and I'll tell you when to rebook, on a day I'm in the shop.</p>
+    <div id="rbkQ"></div>
+    <div class="rbk-res" id="rbkRes" aria-live="polite"></div>
+</div></div></div></section>
 
 <!-- WORK WITH ME -->
 <section class="page" id="p-work"><div class="band prose">
@@ -1055,6 +1074,41 @@ fetch("https://feeds.behold.so/"+BEHOLD_FEED_ID).then(r=>r.ok?r.json():Promise.r
     return tile(p.permalink||PROFILE,src,(p.prunedCaption||p.caption||"Instagram post by @premier_cutts").slice(0,120),isV)}).join("");
   document.getElementById("igfSub").textContent="Latest posts";
 }).catch(()=>{});
+})();
+
+// Rebook helper: suggests the next visit from cut type + how sharp they like it, moved to a day Carlos works
+(function(){
+const box=document.getElementById("rbkQ");if(!box)return;
+const CUTS=[["skin","Skin / bald fade",[10,14]],["fade","Low or mid fade / taper",[14,21]],["classic","Classic or scissor cut",[21,28]],["lineup","Line-up only",[7,10]],["beard","Beard trim",[10,14]],["kids","Kids cut",[21,28]]];
+const SHARP=[["crisp","Always crisp",0],["clean","Clean, not obsessed",.5],["relaxed","I let it grow a bit",1]];
+const A={cut:null,sharp:null};
+const HOL=["12-25","01-01"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DY=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const closed=d=>{const md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return d.getDay()===0||(d.getDay()===1&&d.getDate()<=7)||HOL.includes(md)};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=new Date();today.setHours(12,0,0,0);
+box.innerHTML=`<div class="q"><h3><span>1</span>What cut do you get?</h3><div class="opts">${CUTS.map(([k,l])=>`<button type="button" class="chip" data-r="cut" data-v="${k}" aria-pressed="false">${l}</button>`).join("")}</div></div>
+<div class="q"><h3><span>2</span>How sharp do you like it?</h3><div class="opts">${SHARP.map(([k,l])=>`<button type="button" class="chip" data-r="sharp" data-v="${k}" aria-pressed="false">${l}</button>`).join("")}</div></div>
+<div class="q"><h3><span>3</span>When was your last cut?</h3><input type="date" id="rbkLast" value="${iso(today)}" max="${iso(today)}" aria-label="Date of your last cut"></div>`;
+box.addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;A[b.dataset.r]=b.dataset.v;
+  box.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});show()});
+document.getElementById("rbkLast").addEventListener("change",show);
+function show(){
+  const res=document.getElementById("rbkRes");
+  if(!A.cut||!A.sharp){res.innerHTML=`<p class="mute small" style="margin:0">Pick your cut and how sharp you like it to see your date.</p>`;return}
+  const c=CUTS.find(x=>x[0]===A.cut),f=SHARP.find(x=>x[0]===A.sharp)[2],days=Math.round(c[2][0]+(c[2][1]-c[2][0])*f);
+  const v=document.getElementById("rbkLast").value,last=v?new Date(v+"T12:00:00"):new Date(today);
+  let d=new Date(last);d.setDate(d.getDate()+days);while(closed(d))d.setDate(d.getDate()+1);
+  const wk=Math.round(days/7),gap=wk>=2?`every ${wk} weeks`:wk===1?"about every week":`every ${days} days`;
+  const late=d<today,label=`${DY[d.getDay()]}, ${MO[d.getMonth()]} ${d.getDate()}`;
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Premier Cutts//Rebook//EN","BEGIN:VEVENT","UID:rebook-"+iso(d)+"@premiercutts","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART;VALUE=DATE:"+iso(d).replace(/-/g,""),"SUMMARY:Fresh cut with Carlos P.","DESCRIPTION:Book on Booksy: https://sircutz.booksy.com/k/","LOCATION:Sir Cutz Barbershop\\, 558 E Woolbright Rd\\, Boynton Beach FL","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const icsUrl="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);
+  const n=new Date(d);n.setDate(n.getDate()+1);
+  const gcal="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Fresh cut with Carlos P.")+"&dates="+iso(d).replace(/-/g,"")+"/"+iso(n).replace(/-/g,"")+"&details="+encodeURIComponent("Book on Booksy: https://sircutz.booksy.com/k/")+"&location="+encodeURIComponent("Sir Cutz Barbershop, 558 E Woolbright Rd, Boynton Beach, FL");
+  res.innerHTML=`<div class="rbk-card"><span class="lbl">${late?"You're due":"Your next cut"}</span><div class="big">${late?"Book now":label}</div>
+  <p class="mute small">${late?`Your ${c[1].toLowerCase()} was due around ${label}. Grab the next opening on Booksy.`:`For a ${c[1].toLowerCase()}, come back ${gap}. That's a day I'm in the shop.`}</p>
+  <div class="row"><a class="btn sm" href="https://sircutz.booksy.com/k/" target="_blank" rel="noopener">Book on Booksy ›</a>${late?"":`<a class="btn ghost sm" href="${icsUrl}" download="next-cut.ics">Add to calendar</a><a class="btn ghost sm" href="${gcal}" target="_blank" rel="noopener">Google Calendar</a>`}</div></div>`;
+}
+show();
 })();
 </script>
 </body>
