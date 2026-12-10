@@ -365,6 +365,9 @@ body.fslock{overflow:hidden}
 .brand-mail small{color:#A9A7BC;font:600 11px Inter;letter-spacing:.1em;text-transform:uppercase}
 .brand-mail a.addr{color:#12D6D0;font:700 clamp(15px,3.6vw,18px) Inter;word-break:break-all;text-decoration:none}
 .brand-mail button{align-self:flex-start;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(245,245,247,.3);background:transparent;color:#F5F5F7;font:600 13px Inter;cursor:pointer}
+:root[lang=es] .hrs li.today .d b::after{content:"Hoy"}
+.mode.lang{font:700 13px Inter;letter-spacing:.04em;color:var(--teal)}
+@media(max-width:1000px){.nav .lang{margin-left:auto}.nav .lang+.mode{margin-left:0}}
 /* booking */
 .book{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start}
 @media(max-width:760px){.book{grid-template-columns:1fr}}
@@ -421,6 +424,7 @@ footer .row{justify-content:center;margin:12px 0 16px}
   <a class="logo" href="#home" aria-label="Premier Cutts home"><img class="ln" src="logo-night.png?v=2" alt="Premier Cutts"><img class="ld" src="logo-day.png?v=2" alt="Premier Cutts"><span class="who"><i>Master barber · Content creator</i><b>Carlos Peguero</b></span></a>
   <div class="links" id="links"></div>
   <a class="btn sm navbook" href="#book">Book a cut</a>
+  <button class="mode lang" id="lang" type="button" aria-label="Cambiar a español" data-noi18n>ES</button>
   <button class="mode" id="mode" aria-label="Switch day or night theme">☀</button>
 </nav></header>
 <div class="scrim" id="scrim"></div>
@@ -1136,5 +1140,6 @@ show();
 // brands band: copy email
 (function(){const b=document.getElementById("brandCopy");if(!b)return;b.onclick=async()=>{const o=document.getElementById("brandCopied");try{await navigator.clipboard.writeText("PremierCutProduction@gmail.com");o.textContent="Email copied."}catch(e){o.textContent="Select the address above to copy it."}}})();
 </script>
+<script src="i18n.js?v=1"></script>
 </body>
 </html>
