@@ -303,6 +303,21 @@ body.fslock{overflow:hidden}
 .hrs-note{margin-top:12px;padding:10px 14px;border-radius:12px;border:1px solid #8B35D6;background:rgba(139,53,214,.14);font-size:14px}
 .hrs-foot{margin:14px 0 0;color:#A9A7BC;font-size:13px}
 .hrs-foot a{color:#12D6D0}
+/* instagram feed + leave a review */
+.igf-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.igf-who{display:flex;align-items:center;gap:12px}
+.igf-who img{width:54px;height:54px;border-radius:50%;object-fit:cover;padding:2px;background:linear-gradient(135deg,#12D6D0,#245BFF,#8B35D6)}
+.igf-who b{display:block;font:700 17px Inter}.igf-who span{color:var(--mute);font-size:13px}
+.igf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(min-width:900px){.igf{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.igf a{position:relative;display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--panel2)}
+.igf img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.igf a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,11,18,.55));opacity:0;transition:opacity .25s}
+.igf a:hover img{transform:scale(1.05)}.igf a:hover::after{opacity:1}
+.igf .vid{position:absolute;top:8px;right:8px;z-index:1;width:22px;height:22px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.rvleave{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:18px 20px;border-radius:16px;border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(90deg,#12D6D0,#245BFF,#8B35D6) border-box}
+.rvleave h3{margin:0 0 4px;font-size:19px}.rvleave p{margin:0}
+.rvleave .stars{font-size:18px;color:var(--teal);letter-spacing:2px}
 /* booking */
 .book{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start}
 @media(max-width:760px){.book{grid-template-columns:1fr}}
@@ -407,7 +422,8 @@ footer .row{justify-content:center;margin:12px 0 16px}
     <p class="mute" style="margin:0">Real 5-star reviews for Carlos on Booksy. Sir Cutz is rated <b style="color:var(--ink)">5.0 on Booksy</b> from 568 reviews.</p></div>
     <div class="rvnav"><button class="mode" id="rvp" type="button" aria-label="Previous reviews">‹</button><button class="mode" id="rvn" type="button" aria-label="Next reviews">›</button></div></div>
     <div class="rvtrack" id="rvtrack" tabindex="0" aria-label="Client reviews"></div>
-    <div class="row"><a class="btn" href="#book">Book with Carlos ›</a></div>
+    <div class="rvleave" id="leave-review"><div><span class="stars" aria-hidden="true">★★★★★</span><h3>Had a cut with Carlos?</h3><p class="mute small">Leave him a review on Booksy. It takes a minute and helps new clients find him.</p></div>
+      <div class="row" style="margin:0"><a class="btn" href="https://sircutz.booksy.com/k/" target="_blank" rel="noopener">Leave a review ›</a><a class="btn ghost" href="#book">Book with Carlos</a></div></div>
   </div>
   <div class="band reveal" id="quizband"><div class="quiz" id="quiz">
     <div class="qhead"><p class="eyebrow" style="color:var(--teal)">Find your style</p><h2>What cut fits you?</h2><p class="mute" style="margin:0">A few quick taps and Carlos's pick for you, from his real work.</p></div>
@@ -420,6 +436,11 @@ footer .row{justify-content:center;margin:12px 0 16px}
     <div class="player"><div class="facade"><img src="img/hero3.jpg" alt=""><div class="fov"><span class="live">Latest upload</span><b class="vt">Premier Cutts</b><button class="playbtn" type="button" aria-label="Play the latest upload"><svg width="26" height="26" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="#fff"/></svg></button><span class="small">Always shows the newest video on the channel</span></div></div></div>
     <div class="row" style="margin-top:14px"><a class="btn yt sm vsub" href="https://www.youtube.com/@premiercutts22?sub_confirmation=1">Subscribe</a><a class="btn ghost sm vall" href="https://www.youtube.com/@premiercutts22/videos">All videos</a></div>
   </div></div></div>
+  </div>
+  <div class="band reveal" id="instagram">
+    <div class="igf-head"><div class="igf-who"><img src="img/av-carlos.jpg" alt=""><div><p class="eyebrow" style="color:var(--teal);margin:0">On Instagram</p><b>@premier_cutts</b><span id="igfSub">Fresh cuts from the chair</span></div></div>
+      <a class="btn ig sm" href="https://www.instagram.com/premier_cutts/">Follow @premier_cutts</a></div>
+    <div class="igf" id="igf"></div>
   </div>
   <div class="band reveal"><div class="connect">
     <p class="eyebrow" style="color:var(--teal)">Connect</p>
@@ -960,6 +981,26 @@ function render(){
   document.getElementById("hrsNote").innerHTML=nx.filter(d=>d.off||d.h).map(d=>`<div class="hrs-note">* Closed ${d.name}, ${fmt(d.t)}: ${d.h?d.h:"Carlos takes the first Monday of every month off"}.</div>`).join("");
 }
 render();setInterval(render,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
+})();
+
+// Instagram feed: shows the latest posts once a Behold feed is connected (paste its ID below);
+// until then it shows Carlos's own recent work and links to his profile.
+(function(){
+const BEHOLD_FEED_ID=""; // e.g. "AbC123xyz" from behold.so
+const PROFILE="https://www.instagram.com/premier_cutts/";
+const FALLBACK=["c37","c31","c30","c29","c28","c27"];
+const box=document.getElementById("igf");if(!box)return;
+const VID='<svg class="vid" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+const tile=(href,src,alt,isVid)=>`<a href="${href}" target="_blank" rel="noopener">${isVid?VID:""}<img src="${src}" alt="${alt.replace(/"/g,"&quot;")}" loading="lazy"></a>`;
+box.innerHTML=FALLBACK.map(f=>tile(PROFILE,`img/${f}.jpg`,"Haircut by Carlos P. on Instagram",false)).join("");
+if(!BEHOLD_FEED_ID)return;
+fetch("https://feeds.behold.so/"+BEHOLD_FEED_ID).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const posts=(Array.isArray(d)?d:d.posts||[]).slice(0,6);if(!posts.length)return;
+  box.innerHTML=posts.map(p=>{const sz=p.sizes&&(p.sizes.medium||p.sizes.small),isV=(p.mediaType||"")==="VIDEO";
+    const src=(sz&&sz.mediaUrl)||(isV?p.thumbnailUrl:p.mediaUrl)||p.thumbnailUrl;
+    return tile(p.permalink||PROFILE,src,(p.prunedCaption||p.caption||"Instagram post by @premier_cutts").slice(0,120),isV)}).join("");
+  document.getElementById("igfSub").textContent="Latest posts";
+}).catch(()=>{});
 })();
 </script>
 </body>
