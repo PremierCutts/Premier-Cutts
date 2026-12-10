@@ -420,6 +420,7 @@ footer .row{justify-content:center;margin:12px 0 16px}
 /* announcement bar */
 .announce{position:relative;z-index:21;display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 44px;background:linear-gradient(90deg,#12D6D0,#245BFF,#8B35D6);text-align:center}
 .announce[hidden]{display:none}
+@media(max-width:380px){.announce{padding:7px 40px 7px 12px}.announce a{font-size:12px;letter-spacing:0}}
 .announce a{color:#fff;font:700 13px Inter;letter-spacing:.04em;text-decoration:none}
 .announce button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:rgba(0,0,0,.2);color:#fff;font-size:13px;cursor:pointer}
 /* hero stats strip */
@@ -474,7 +475,7 @@ footer .row{justify-content:center;margin:12px 0 16px}
 <header><div class="announce" id="announce" hidden><a id="annLink" href="#book"></a><button type="button" id="annX" aria-label="Close announcement">✕</button></div>
 <script>(function(){
   /* ANNOUNCEMENT BAR: change the text or link here. Set text to "" to turn the bar off. */
-  var ANNOUNCE={text:"Holidays fill up fast. Book early and book often ›",link:"#book",id:"holiday-2026b"};
+  var ANNOUNCE={text:"Holidays fill fast. Book early, book often ›",link:"#book",id:"holiday-2026b"};
   var b=document.getElementById("announce");if(!ANNOUNCE.text)return;
   try{if(localStorage.getItem("pc-ann")===ANNOUNCE.id)return}catch(e){}
   var a=document.getElementById("annLink");a.textContent=ANNOUNCE.text;a.href=ANNOUNCE.link;b.hidden=false;

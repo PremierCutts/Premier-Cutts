@@ -14,7 +14,7 @@ const ES={
 "Pull up to Sir Cutz":"Pásate por Sir Cutz","Your chair is waiting":"Tu silla te espera","Ready for a":"¿Listo para un","fresh cut?":"corte fresco?",
 "Book Carlos at Sir Cutz Barbershop on Booksy, or call the shop.":"Reserva con Carlos en Sir Cutz Barbershop por Booksy, o llama a la barbería.",
 "Book your cut ›":"Reserva tu corte ›","Call 561-509-6635":"Llama al 561-509-6635",
-"Holidays fill up fast. Book early and book often ›":"Las fiestas se llenan. Reserva temprano y seguido ›","Close announcement":"Cerrar anuncio",
+"Holidays fill fast. Book early, book often ›":"Fiestas: reserva temprano y seguido ›","Close announcement":"Cerrar anuncio",
 "↻ Tap":"↻ Toca","Book this ›":"Reservar este ›","See more like this":"Ver más así","See more shaves":"Ver más afeitados","Flip back":"Voltear","More photos coming soon":"Más fotos pronto",
 // navigation & header
 "Home":"Inicio","Haircuts":"Cortes","My Gear":"Mi equipo","Book a Cut":"Reservar","Work With Me":"Trabaja conmigo",
