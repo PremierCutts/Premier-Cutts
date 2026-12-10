@@ -349,6 +349,22 @@ body.fslock{overflow:hidden}
 .rbk-card .big{font:700 clamp(26px,6vw,34px) Oswald,sans-serif;margin:4px 0 2px;letter-spacing:.02em}
 .rbk-card p{margin:0 0 12px}
 .rbk-card .row{margin:0}
+/* brands band (Home) */
+.brand{position:relative;border-radius:22px;padding:2px;background:linear-gradient(120deg,#12D6D0,#245BFF,#8B35D6);box-shadow:0 0 40px rgba(139,53,214,.35)}
+.brand-in{position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(circle at 0% 0%,rgba(18,214,208,.22),transparent 45%),radial-gradient(circle at 100% 100%,rgba(139,53,214,.30),transparent 50%),#090B12;color:#F5F5F7;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:center}
+@media(max-width:760px){.brand-in{grid-template-columns:1fr}}
+.brand .eyebrow{color:#12D6D0;margin:0}
+.brand h2{margin:4px 0 8px;font-size:clamp(28px,6vw,44px);color:#F5F5F7}
+.brand h2 em{font-style:inherit;background:linear-gradient(90deg,#12D6D0,#245BFF,#8B35D6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{color:#C9C7D8;margin:0 0 16px;max-width:560px}
+.brand .pts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.brand .pts span{padding:6px 12px;border-radius:999px;font:600 12px Inter;border:1px solid rgba(18,214,208,.45);background:rgba(18,214,208,.08);color:#F5F5F7}
+.brand .row{margin:0}
+.brand .btn.ghost{color:#F5F5F7;border-color:#F5F5F7;background:transparent}
+.brand-mail{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;border:1px solid rgba(139,53,214,.5);background:rgba(245,245,247,.04)}
+.brand-mail small{color:#A9A7BC;font:600 11px Inter;letter-spacing:.1em;text-transform:uppercase}
+.brand-mail a.addr{color:#12D6D0;font:700 clamp(15px,3.6vw,18px) Inter;word-break:break-all;text-decoration:none}
+.brand-mail button{align-self:flex-start;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(245,245,247,.3);background:transparent;color:#F5F5F7;font:600 13px Inter;cursor:pointer}
 /* booking */
 .book{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start}
 @media(max-width:760px){.book{grid-template-columns:1fr}}
@@ -438,6 +454,14 @@ footer .row{justify-content:center;margin:12px 0 16px}
     <a class="qcard tilt" href="#gear"><span class="ic">✂</span><i>Shop</i><b>My Gear</b><span class="mute small">The clippers, trimmers and products on my station</span></a>
     <a class="qcard tilt" href="#podcast"><span class="ic">●</span><i>Listen</i><b>Premier Talk</b><span class="mute small">Conversations about the craft</span></a>
   </div></div>
+  <div class="band" id="brands" style="padding-top:0"><div class="brand"><div class="brand-in">
+    <div><p class="eyebrow">For brands &amp; companies</p>
+      <h2>Let's <em>work together</em></h2>
+      <p>Clipper, barber and grooming brands: I test gear in real cuts at Sir Cutz and review it honestly for two YouTube channels and Instagram.</p>
+      <div class="pts"><span>Clipper &amp; trimmer reviews</span><span>In-shop product testing</span><span>YouTube + Instagram</span><span>Every sponsorship disclosed</span></div>
+      <div class="row"><a class="btn" href="mailto:PremierCutProduction@gmail.com?subject=Brand%20partnership%20with%20Premier%20Cutts">Email me ›</a><a class="btn ghost" href="#work">How I work with brands</a></div></div>
+    <div class="brand-mail"><small>Business inquiries</small><a class="addr" href="mailto:PremierCutProduction@gmail.com?subject=Brand%20partnership%20with%20Premier%20Cutts">PremierCutProduction@gmail.com</a><span style="color:#A9A7BC;font-size:13px">Premier Cut Production</span><button type="button" id="brandCopy">Copy email</button><span id="brandCopied" style="color:#12D6D0;font-size:12px" aria-live="polite"></span></div>
+  </div></div></div>
   <div class="band reveal">
     <h2>Services &amp; prices</h2>
     <p class="mute">Every photo is Carlos's own work. Tap a service to book it.</p>
@@ -1108,6 +1132,9 @@ function show(){
 }
 show();
 })();
+
+// brands band: copy email
+(function(){const b=document.getElementById("brandCopy");if(!b)return;b.onclick=async()=>{const o=document.getElementById("brandCopied");try{await navigator.clipboard.writeText("PremierCutProduction@gmail.com");o.textContent="Email copied."}catch(e){o.textContent="Select the address above to copy it."}}})();
 </script>
 </body>
 </html>
