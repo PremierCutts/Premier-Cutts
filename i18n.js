@@ -7,6 +7,14 @@
 (function(){
 "use strict";
 const ES={
+// Dec 10 home refresh
+"Fades, line ups, beard work and classic cuts, done right at Sir Cutz Barbershop in Boynton Beach. Every cut on this site came out of my chair.":"Fades, line ups, barba y cortes clásicos, bien hechos en Sir Cutz Barbershop en Boynton Beach. Cada corte en este sitio salió de mi silla.",
+"Quick facts":"Datos rápidos","Years behind the chair":"Años detrás de la silla","Age at first clippers":"Edad de su primera máquina","Sir Cutz on Booksy":"Sir Cutz en Booksy","YouTube channels":"Canales de YouTube",
+"Pick your cut":"Elige tu corte","Straight from the chair":"Directo de la silla","Fresh off the channel":"Recién salido del canal","Never miss a fresh cut":"No te pierdas ningún corte",
+"Pull up to Sir Cutz":"Pásate por Sir Cutz","Your chair is waiting":"Tu silla te espera","Ready for a":"¿Listo para un","fresh cut?":"corte fresco?",
+"Book Carlos at Sir Cutz Barbershop on Booksy, or call the shop.":"Reserva con Carlos en Sir Cutz Barbershop por Booksy, o llama a la barbería.",
+"Book your cut ›":"Reserva tu corte ›","Call 561-509-6635":"Llama al 561-509-6635",
+"Holidays fill up fast. Book early ›":"Las fiestas se llenan. Reserva ya ›","Close announcement":"Cerrar anuncio",
 // navigation & header
 "Home":"Inicio","Haircuts":"Cortes","My Gear":"Mi equipo","Book a Cut":"Reservar","Work With Me":"Trabaja conmigo",
 "Book":"Reservar","More":"Más","My Gear, Podcast + more":"Mi equipo, Podcast y más","Book a cut":"Reservar corte","Book a cut ›":"Reservar corte ›",
