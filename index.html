@@ -615,7 +615,7 @@ footer .row{justify-content:center;margin:12px 0 16px}
 </div><div class="band" id="rebook" style="padding-top:0"><div class="rbk"><div class="rbk-in">
     <p class="eyebrow" style="color:var(--teal);margin:0">Stay sharp</p>
     <h2>When should I come back?</h2>
-    <p class="mute small" style="margin:0">Tell me your cut and I'll tell you when to rebook, on a day I'm in the shop.</p>
+    <p class="mute small" style="margin:0">Tell me how often you like a cut and I'll give you your next date, on a day I'm in the shop.</p>
     <div id="rbkQ"></div>
     <div class="rbk-res" id="rbkRes" aria-live="polite"></div>
 </div></div></div></section>
@@ -1079,23 +1079,21 @@ fetch("https://feeds.behold.so/"+BEHOLD_FEED_ID).then(r=>r.ok?r.json():Promise.r
 // Rebook helper: suggests the next visit from how often they like a cut (weekly / bi-weekly / monthly), moved to a day Carlos works
 (function(){
 const box=document.getElementById("rbkQ");if(!box)return;
-const CUTS=[["skin","Skin / bald fade",[10,14]],["fade","Low or mid fade / taper",[14,21]],["classic","Classic or scissor cut",[21,28]],["lineup","Line-up only",[7,10]],["beard","Beard trim",[10,14]],["kids","Kids cut",[21,28]]];
 const FREQ=[["weekly","Weekly",7],["biweekly","Bi-weekly",14],["monthly","Once a month",0]]; // 0 = one calendar month
-const A={cut:null,freq:null};
+const A={freq:null};
 const HOL=["12-25","01-01"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DY=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const closed=d=>{const md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return d.getDay()===0||(d.getDay()===1&&d.getDate()<=7)||HOL.includes(md)};
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=new Date();today.setHours(12,0,0,0);
-box.innerHTML=`<div class="q"><h3><span>1</span>What cut do you get?</h3><div class="opts">${CUTS.map(([k,l])=>`<button type="button" class="chip" data-r="cut" data-v="${k}" aria-pressed="false">${l}</button>`).join("")}</div></div>
-<div class="q"><h3><span>2</span>Do you like your haircut weekly, bi-weekly, or once a month?</h3><div class="opts">${FREQ.map(([k,l])=>`<button type="button" class="chip" data-r="freq" data-v="${k}" aria-pressed="false">${l}</button>`).join("")}</div></div>
-<div class="q"><h3><span>3</span>When was your last cut?</h3><input type="date" id="rbkLast" value="${iso(today)}" max="${iso(today)}" aria-label="Date of your last cut"></div>`;
+box.innerHTML=`<div class="q"><h3><span>1</span>Do you like your haircut weekly, bi-weekly, or once a month?</h3><div class="opts">${FREQ.map(([k,l])=>`<button type="button" class="chip" data-r="freq" data-v="${k}" aria-pressed="false">${l}</button>`).join("")}</div></div>
+<div class="q"><h3><span>2</span>When was your last cut?</h3><input type="date" id="rbkLast" value="${iso(today)}" max="${iso(today)}" aria-label="Date of your last cut"></div>`;
 box.addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;A[b.dataset.r]=b.dataset.v;
   box.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});show()});
 document.getElementById("rbkLast").addEventListener("change",show);
 function show(){
   const res=document.getElementById("rbkRes");
-  if(!A.cut||!A.freq){res.innerHTML=`<p class="mute small" style="margin:0">Pick your cut and how often you like it to see your date.</p>`;return}
-  const c=CUTS.find(x=>x[0]===A.cut),fq=FREQ.find(x=>x[0]===A.freq),days=fq[2];
+  if(!A.freq){res.innerHTML=`<p class="mute small" style="margin:0">Pick how often you like your cut to see your date.</p>`;return}
+  const fq=FREQ.find(x=>x[0]===A.freq),days=fq[2];
   const v=document.getElementById("rbkLast").value,last=v?new Date(v+"T12:00:00"):new Date(today);
   let d=new Date(last);if(days)d.setDate(d.getDate()+days);else d.setMonth(d.getMonth()+1);while(closed(d))d.setDate(d.getDate()+1);
   const gap={weekly:"every week",biweekly:"every 2 weeks",monthly:"once a month"}[fq[0]];
@@ -1105,7 +1103,7 @@ function show(){
   const n=new Date(d);n.setDate(n.getDate()+1);
   const gcal="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Fresh cut with Carlos P.")+"&dates="+iso(d).replace(/-/g,"")+"/"+iso(n).replace(/-/g,"")+"&details="+encodeURIComponent("Book on Booksy: https://sircutz.booksy.com/k/")+"&location="+encodeURIComponent("Sir Cutz Barbershop, 558 E Woolbright Rd, Boynton Beach, FL");
   res.innerHTML=`<div class="rbk-card"><span class="lbl">${late?"You're due":"Your next cut"}</span><div class="big">${late?"Book now":label}</div>
-  <p class="mute small">${late?`Your ${c[1].toLowerCase()} was due around ${label}. Grab the next opening on Booksy.`:`For a ${c[1].toLowerCase()}, come back ${gap}. That's a day I'm in the shop.`}</p>
+  <p class="mute small">${late?`Your next cut was due around ${label}. Grab the next opening on Booksy.`:`You like a fresh cut ${gap}, so this is your day. I'm in the shop then.`}</p>
   <div class="row"><a class="btn sm" href="https://sircutz.booksy.com/k/" target="_blank" rel="noopener">Book on Booksy ›</a>${late?"":`<a class="btn ghost sm" href="${icsUrl}" download="next-cut.ics">Add to calendar</a><a class="btn ghost sm" href="${gcal}" target="_blank" rel="noopener">Google Calendar</a>`}</div></div>`;
 }
 show();
