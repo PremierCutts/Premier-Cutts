@@ -278,6 +278,31 @@ body.fslock{overflow:hidden}
 .meet{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:32px;align-items:center}
 .meet img{width:100%;border-radius:20px;display:block;box-shadow:0 0 0 1px var(--line),0 0 40px rgba(139,53,214,.3)}
 @media(max-width:700px){.meet{grid-template-columns:1fr}}
+/* this week's hours (auto-switching A/B weeks, Florida time) */
+.hrs{position:relative;border-radius:20px;padding:2px;background:linear-gradient(120deg,#12D6D0,#245BFF,#8B35D6);box-shadow:0 0 34px rgba(139,53,214,.28)}
+.hrs-in{border-radius:18px;background:#090B12;color:#F5F5F7;padding:clamp(18px,3vw,30px)}
+.hrs-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.hrs-top h2{margin:0}.hrs .eyebrow{color:#12D6D0}
+.hrs-dates{color:#A9A7BC;font:500 14px Inter;margin:4px 0 0}
+.hrs-now{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font:600 13px Inter;border:1px solid rgba(245,245,247,.18);background:rgba(245,245,247,.05)}
+.hrs-now i{width:9px;height:9px;border-radius:50%;background:#8B35D6;box-shadow:0 0 10px #8B35D6}
+.hrs-now.open i{background:#12D6D0;box-shadow:0 0 10px #12D6D0}
+.hrs ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hrs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 14px;border-radius:12px;background:rgba(245,245,247,.04);border:1px solid rgba(139,53,214,.22);font:500 15px Inter}
+.hrs li .d b{font:600 16px Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-right:8px}
+.hrs li .d span{color:#A9A7BC;font-size:13px;white-space:nowrap;display:inline-block}
+.hrs li .t{font-weight:600;white-space:nowrap}
+.hrs li.closed .t{color:#A9A7BC}
+.hrs li small{grid-column:1/-1;color:#B98AF0;font-size:12px}
+.hrs li.today{border-color:#12D6D0;background:linear-gradient(90deg,rgba(18,214,208,.16),rgba(36,91,255,.10),rgba(139,53,214,.14));box-shadow:0 0 0 1px #12D6D0,0 0 18px rgba(18,214,208,.25)}
+.hrs li.today .d b::after{content:"Today";margin-left:8px;padding:2px 8px;border-radius:999px;background:#12D6D0;color:#090B12;font:700 10px Inter;letter-spacing:.06em;vertical-align:2px}
+.hrs-next{margin-top:18px;padding-top:16px;border-top:1px solid rgba(139,53,214,.3)}
+.hrs-next h3{margin:0 0 4px;font-size:18px}
+.hrs-next .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px;margin-top:10px;font-size:14px}
+.hrs-next .grid2 div{display:flex;justify-content:space-between;gap:8px;color:#F5F5F7}.hrs-next .grid2 span{color:#A9A7BC}
+.hrs-note{margin-top:12px;padding:10px 14px;border-radius:12px;border:1px solid #8B35D6;background:rgba(139,53,214,.14);font-size:14px}
+.hrs-foot{margin:14px 0 0;color:#A9A7BC;font-size:13px}
+.hrs-foot a{color:#12D6D0}
 /* booking */
 .book{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start}
 @media(max-width:760px){.book{grid-template-columns:1fr}}
@@ -504,7 +529,14 @@ footer .row{justify-content:center;margin:12px 0 16px}
 </div></section>
 
 <!-- BOOK -->
-<section class="page" id="p-book"><div class="band">
+<section class="page" id="p-book"><div class="band" id="hours" style="padding-bottom:0">
+  <div class="hrs"><div class="hrs-in">
+    <div class="hrs-top"><div><p class="eyebrow">Sir Cutz Barbershop · Boynton Beach</p><h2>This week's hours</h2><p class="hrs-dates" id="hrsDates"></p></div><span class="hrs-now" id="hrsNow" aria-live="polite"><i></i><span></span></span></div>
+    <ul id="hrsList"></ul>
+    <div class="hrs-next"><h3>Next week</h3><p class="hrs-dates" id="hrsNextDates" style="margin:0"></p><div class="grid2" id="hrsNext"></div><div id="hrsNote"></div></div>
+    <p class="hrs-foot">Hours in Florida time. Live openings are on <a href="https://sircutz.booksy.com/k/">Booksy</a>.</p>
+  </div></div>
+</div><div class="band">
   <h1>Book a cut</h1>
   <p class="mute" style="max-width:560px">Booking is through Booksy at Sir Cutz Barbershop. Pick your service here, then choose your day and time with Carlos on Booksy.</p>
   <div class="book">
@@ -897,6 +929,35 @@ $("pform").onsubmit=e=>{e.preventDefault();
 // YouTube QR (drawn in the page; falls back to the Subscribe button if the library can't load)
 try{if(window.QRCode)new QRCode($("ytqr"),{text:"https://www.youtube.com/@premiercutts22",width:208,height:208,colorDark:"#0B0A14",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});else $("ytqr").closest(".qr").querySelector(".ytqr").style.display="none"}catch(e){}
 }
+
+// This week's hours: alternates two schedules every week (Florida time), closed first Monday of each month
+(function(){
+const TZ="America/New_York",A0=Date.UTC(2026,11,7); // Monday Dec 7, 2026 starts a Week A
+const D=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const SAT=[9,16],SUN=null;
+const WEEK={A:[[9,19],[9,19],[9,17],[9,19],[9,19],SAT,SUN],B:[[9,17],[9,17],[9,17],[9,17],[9,17],SAT,SUN]};
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const h12=h=>(h%12||12)+(h<12?" AM":" PM"),rng=r=>r?h12(r[0])+" – "+h12(r[1]):"Closed";
+const fmt=t=>{const d=new Date(t);return MO[d.getUTCMonth()]+" "+d.getUTCDate()};
+function nyNow(){const p={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value||x.value);
+  return{day:Date.UTC(p.year,p.month-1,p.day),mins:(p.hour%24)*60+p.minute}}
+const firstMon=t=>{const d=new Date(t);return d.getUTCDay()===1&&d.getUTCDate()<=7};
+function week(mon){const w=Math.floor((mon-A0)/6048e5),k=((w%2)+2)%2===0?"A":"B";
+  return WEEK[k].map((r,i)=>{const t=mon+i*864e5,off=i===0&&firstMon(t);return{t,name:D[i],r:off?null:r,off}})}
+function render(){
+  const n=nyNow(),dow=(new Date(n.day).getUTCDay()+6)%7,mon=n.day-dow*864e5,next=mon+7*864e5;
+  const cur=week(mon),nx=week(next);
+  document.getElementById("hrsDates").textContent=fmt(mon)+" – "+fmt(mon+6*864e5);
+  document.getElementById("hrsList").innerHTML=cur.map((d,i)=>`<li class="${i===dow?"today":""}${d.r?"":" closed"}"${i===dow?' aria-current="date"':""}><span class="d"><b>${d.name}</b><span>${fmt(d.t)}</span></span><span class="t">${rng(d.r)}</span>${d.off?"<small>Closed the first Monday of every month</small>":""}</li>`).join("");
+  const td=cur[dow].r,open=td&&n.mins>=td[0]*60&&n.mins<td[1]*60,st=document.getElementById("hrsNow");
+  st.classList.toggle("open",!!open);
+  st.lastElementChild.textContent=open?"Open now · until "+h12(td[1]):td&&n.mins<td[0]*60?"Opens today at "+h12(td[0]):"Closed now";
+  document.getElementById("hrsNextDates").textContent=fmt(next)+" – "+fmt(next+6*864e5);
+  document.getElementById("hrsNext").innerHTML=nx.map(d=>`<div><b>${d.name.slice(0,3)}</b><span>${d.off?"Closed*":rng(d.r)}</span></div>`).join("");
+  document.getElementById("hrsNote").innerHTML=nx[0].off?`<div class="hrs-note">* Closed Monday, ${fmt(nx[0].t)}: Carlos takes the first Monday of every month off.</div>`:"";
+}
+render();setInterval(render,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
+})();
 </script>
 </body>
 </html>
