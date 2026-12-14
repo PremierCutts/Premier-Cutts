@@ -1254,9 +1254,9 @@ if(!RM&&"IntersectionObserver" in window){
   }),{threshold:.6});nums.forEach(b=>so.observe(b));}
 // see all reviews: open the swipe row into a full grid (and back)
 {const sec=document.getElementById("reviews"),b=document.getElementById("rvall"),t=document.getElementById("rvtrack");
- if(sec&&b&&t){const n=t.children.length;b.textContent=`See all ${n} reviews`;
+ if(sec&&b&&t){const n=t.children.length;b.textContent="See all reviews";
   b.onclick=()=>{t.dispatchEvent(new Event("pointerdown"));const on=sec.classList.toggle("all");
-   b.textContent=on?"Show fewer reviews":`See all ${n} reviews`;b.setAttribute("aria-expanded",on);
+   b.textContent=on?"Show fewer reviews":"See all reviews";b.setAttribute("aria-expanded",on);
    if(on)t.scrollLeft=0;else sec.scrollIntoView({behavior:"smooth",block:"start"})}}}
 // 2) reviews: dots + gentle auto-advance (stops once someone swipes or taps)
 const tr=document.getElementById("rvtrack");
