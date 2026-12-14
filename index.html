@@ -246,6 +246,7 @@ body.fslock{overflow:hidden}
 .photo video.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .photo img.pic{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .photo:hover img.pic{transform:scale(1.05)}
+.photo .multi{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:999px;background:rgba(9,11,18,.72);border:1px solid rgba(18,214,208,.6);color:#F5F5F7;font:600 12px Inter;backdrop-filter:blur(4px);pointer-events:none}
 .photo .mark{position:absolute;right:10px;top:10px;height:26px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));pointer-events:none}
 .photo .cap{position:absolute;inset:auto 0 0 0;padding:44px 14px 12px;background:linear-gradient(transparent,rgba(9,10,18,.9));color:#F5F5F7}
 .photo .cap b{display:block;font:600 16px/1.2 Oswald,sans-serif;text-transform:uppercase}
@@ -768,7 +769,7 @@ const PRICES=[["Men's Regular Haircut",40],["Men's Haircut and Beard",50],["Seni
 const SVC_IMG=["c09","c04","c18","c03","c30","c15","c16"];
 const MARKED=new Set(["c13","c16","c26"]); // already carry the Premier Cutts mark
 const STYLES=["All Cuts","Fades","Beard Work","Textured Cuts","Classic Styles","Hot Towel Shaves","Kids","Seniors"];
-const SHOTS=[["c37","Flat top","Seniors"],["c31","Curly top & mid skin fade","Fades"],["c09","Drop fade","Fades"],["c10","Burst fade","Fades"],["c20","High skin fade","Fades"],["c21","Mid to high skin fade","Fades"],["c14","High top fade","Fades"],["c06","Skin fade","Fades"],["c17","High top","Fades"],["c22","Curly drop fade","Fades"],
+const SHOTS=[["c38","Senior flat top","Seniors",["c38b"]],["c37","Flat top","Seniors"],["c31","Curly top & mid skin fade","Fades"],["c09","Drop fade","Fades"],["c10","Burst fade","Fades"],["c20","High skin fade","Fades"],["c21","Mid to high skin fade","Fades"],["c14","High top fade","Fades"],["c06","Skin fade","Fades"],["c17","High top","Fades"],["c22","Curly drop fade","Fades"],
 ["c26","Textured crop & beard","Beard Work"],["c27","Skin fade & beard","Beard Work"],["c04","Lineup & beard","Beard Work"],["c16","Razor lineup & beard","Beard Work"],["c08","Braids & beard","Beard Work"],
 ["c01","Curly burst fade","Textured Cuts"],["c24","Twisted locs & taper","Textured Cuts"],["c05","Locs & taper","Textured Cuts"],["c13","Locs razor taper","Textured Cuts"],["c15","Braids & hard part","Textured Cuts"],["c25","Waves & taper","Textured Cuts"],
 ["c28","Slick back & side part","Classic Styles"],["c07","Low taper, textured top","Classic Styles"],
@@ -876,18 +877,20 @@ requestAnimationFrame(()=>document.documentElement.classList.add("ready"));
 // switch live at 7am / 7pm if the page is left open
 setInterval(()=>{let ov=null;try{ov=JSON.parse(localStorage.getItem("pc-theme2")||"null")}catch(e){}if(ov&&ov.date===todayKey())return;const d=isDaytime();if(d!==day){day=d;setMode()}},60000);
 
-let filter="All Cuts",shown=[],cur=0;
+let filter="All Cuts",shown=[],seq=[],starts=[],cur=0;
 function gallery(){
   shown=SHOTS.filter(s=>filter==="All Cuts"||s[2]===filter);
   $("chips").innerHTML=STYLES.map(s=>`<button class="chip${s===filter?" on":""}" data-s="${s}">${s}</button>`).join("");
-  $("gallery").innerHTML=shown.map(([f,n],i)=>`<div class="photo" data-g="${i}" tabindex="0" role="button" aria-label="Open ${n}"><img class="pic" src="img/${f}.jpg" alt="${n} by Carlos P." loading="lazy">${mark(f)}<span class="cap"><b>${n}</b><small>Cut by Carlos P.</small></span></div>`).join("");
+  // a shot can carry extra angles (4th item); the lightbox steps through every frame
+  seq=[];starts=[];shown.forEach(([f,n,,x])=>{const fs=[f,...(x||[])];starts.push(seq.length+(fs.length>1?1:0));fs.forEach((g,k)=>seq.push([g,n,k+1,fs.length]))});
+  $("gallery").innerHTML=shown.map(([f,n,,x],i)=>`<div class="photo" data-g="${i}" tabindex="0" role="button" aria-label="Open ${n}${x?`, ${x.length+1} photos`:""}"><img class="pic" src="img/${f}.jpg" alt="${n} by Carlos P." loading="lazy">${mark(f)}${x?`<span class="multi" aria-hidden="true">▣ ${x.length+1}</span>`:""}<span class="cap"><b>${n}</b><small>${x?"Tap for another angle · ":""}Cut by Carlos P.</small></span></div>`).join("");
 }
 $("chips").onclick=e=>{const b=e.target.closest("[data-s]");if(b){filter=b.dataset.s;gallery()}};
 gallery();
-const show=i=>{cur=(i+shown.length)%shown.length;const[f,n]=shown[cur];$("lbimg").src=`img/${f}.jpg`;$("lbimg").alt=n;$("lbcap").textContent=`${n} · Cut by Carlos P. · Premier Cutts`;$("lb").classList.add("on")};
+const show=i=>{cur=(i+seq.length)%seq.length;const[f,n,k,t]=seq[cur];$("lbimg").src=`img/${f}.jpg`;$("lbimg").alt=n;$("lbcap").textContent=`${n}${t>1?` · ${k} of ${t}`:""} · Cut by Carlos P. · Premier Cutts`;$("lb").classList.add("on")};
 const closeLb=()=>$("lb").classList.remove("on");
-$("gallery").onclick=e=>{const el=e.target.closest("[data-g]");if(el)show(+el.dataset.g)};
-$("gallery").onkeydown=e=>{const el=e.target.closest("[data-g]");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(+el.dataset.g)}};
+$("gallery").onclick=e=>{const el=e.target.closest("[data-g]");if(el)show(starts[+el.dataset.g])};
+$("gallery").onkeydown=e=>{const el=e.target.closest("[data-g]");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(starts[+el.dataset.g])}};
 $("lbp").onclick=e=>{e.stopPropagation();show(cur-1)};$("lbn").onclick=e=>{e.stopPropagation();show(cur+1)};
 $("lb").onclick=e=>{if(e.target.id==="lb"||e.target.id==="lbx")closeLb()};
 let tx=null;$("lb").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
