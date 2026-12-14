@@ -41,7 +41,7 @@ const ES={
 "Client reviews":"Reseñas de clientes","What clients say":"Lo que dicen los clientes","Real 5-star reviews for Carlos on Booksy. Sir Cutz is rated":"Reseñas reales de 5 estrellas para Carlos en Booksy. Sir Cutz tiene","5.0 on Booksy":"5.0 en Booksy","from 568 reviews.":"con 568 reseñas.",
 "Previous reviews":"Reseñas anteriores","Next reviews":"Más reseñas","5 out of 5 stars":"5 de 5 estrellas",
 "Had a cut with Carlos?":"¿Te cortaste con Carlos?","Leave him a review on Booksy or Google. It takes a minute and helps new clients find him.":"Déjale una reseña en Booksy o Google. Toma un minuto y ayuda a que nuevos clientes lo encuentren.",
-"Review on Booksy ›":"Reseña en Booksy ›","Review on Google":"Reseña en Google",
+"Review on Booksy ›":"Reseña en Booksy ›","See all reviews":"Ver todas las reseñas","Show fewer reviews":"Ver menos reseñas","Review on Google":"Reseña en Google",
 // quiz
 "Find your style":"Encuentra tu estilo","What cut fits you?":"¿Qué corte te queda?","A few quick taps and Carlos's pick for you, from his real work.":"Unos toques y Carlos te recomienda un corte, de su trabajo real.",
 "Who's the cut for?":"¿Para quién es el corte?","Me":"Para mí","Adult cut":"Corte de adulto","My kid":"Mi hijo","12 and under":"12 años o menos","Senior":"Adulto mayor","Classic, comfortable cuts":"Cortes clásicos y cómodos",
@@ -155,6 +155,7 @@ const RULES=[
  [/^Your email app should open with this ready to send\. If it doesn't, email (.+) directly\.$/,(s,m)=>`Tu app de correo debería abrirse con esto listo para enviar. Si no, escribe directo a ${m[1]}.`],
  [/^Highlights from (.+)$/,(s,m)=>"Lo mejor de "+m[1]],
  [/^Full episode · (.+)$/,(s,m)=>"Episodio completo · "+m[1]],
+ [/^See all (\d+) reviews$/,(s,m)=>`Ver las ${m[1]} reseñas`],
  [/^Question (\d+) of (\d+)$/,(s,m)=>`Pregunta ${m[1]} de ${m[2]}`],
  [/^(.+) by Carlos P\.$/,(s,m)=>tt(m[1])+" por Carlos P."],
  [/^(.+) · Cut by Carlos P\. · Premier Cutts$/,(s,m)=>tt(m[1])+" · Corte de Carlos P. · Premier Cutts"],
