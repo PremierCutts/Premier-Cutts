@@ -18,7 +18,7 @@ const ES={
 "↻ Tap":"↻ Toca","Book this ›":"Reservar este ›","See more like this":"Ver más así","See more shaves":"Ver más afeitados","Flip back":"Voltear","More photos coming soon":"Más fotos pronto",
 // navigation & header
 "Home":"Inicio","Haircuts":"Cortes","My Gear":"Mi equipo","Book a Cut":"Reservar","Work With Me":"Trabaja conmigo",
-"Book":"Reservar","More":"Más","My Gear, Podcast + more":"Mi equipo, Podcast y más","Book a cut":"Reservar corte","Book a cut ›":"Reservar corte ›",
+"Left a 5-star rating":"Dejó una calificación de 5 estrellas","Book":"Reservar","More":"Más","My Gear, Podcast + more":"Mi equipo, Podcast y más","Book a cut":"Reservar corte","Book a cut ›":"Reservar corte ›",
 "Master barber · Content creator":"Maestro barbero · Creador de contenido","Premier Cutts home":"Inicio de Premier Cutts",
 "Main":"Principal","More pages":"Más páginas","More: My Gear, Podcast, Work With Me":"Más: Mi equipo, Podcast, Trabaja conmigo",
 "Switch to night theme":"Cambiar a modo noche","Switch to day theme":"Cambiar a modo día","Switch day or night theme":"Cambiar modo día o noche",

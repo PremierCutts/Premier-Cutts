@@ -150,6 +150,7 @@ body{padding-bottom:calc(var(--tabh) + var(--sb) + 16px)}
 .rvnav{display:flex;gap:8px}
 .rvtrack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
 .rv{margin:0;flex:0 0 min(86%,340px);scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:18px;background:var(--panel);border:1.5px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,var(--teal),var(--purple)) border-box}
+.rv .rvonly{margin:6px 0 0;font-style:italic}
 .rv .stars{color:#F5B33A;letter-spacing:2px;font-size:18px}
 .rv q{font-size:17px;line-height:1.5;quotes:"“" "”"}
 .rv .who{margin-top:auto;display:flex;align-items:center;gap:10px}
@@ -1094,6 +1095,8 @@ quiz();
 // client reviews (from Carlos's Booksy, first name + last initial only)
 {const RV=[
  ["Gabriel O.","Dec 2026","Men's Haircut","Carlos is extremely professional and always consistent with an amazing haircut experience."],
+ ["Chris R.","Nov 2026","Men's Haircut",""],
+ ["Darren J.","Nov 2026","Men's Haircut, Kid's Haircut",""],
  ["Nikki H.","Aug 2026","Men's Haircut","Carlos is the best! Every time I'm in S.Fl I go see him. He takes his time to make sure you get a great cut. His communication is great and he takes pride in his work. Wish I lived down here again."],
  ["Marco A.","Mar 2026","Men's Haircut + Beard","Cleanest fades in the area, no need to think twice. Go ahead and book Carlos"],
  ["Pedro R.","Sep 2026","Men's Haircut","I've been sir cuts for 2 yrs and Carlos has been my barber he does a great job and pays attention to detail and hes done a great job with my haircut and beard. Definately highly recommend sir cuts and Carlos."],
@@ -1103,7 +1106,7 @@ quiz();
  ["Michael V.","Dec 2025","Men's Haircut","on point at always!"],
  ["Rene L.","Jun 2025","Men's Haircut","Place is filled with great barbers in a great environment that's stylish and clean!"]];
  const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- $("rvtrack").innerHTML=RV.map(([n,d,s,t])=>`<figure class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>${esc(t)}</q><figcaption class="who"><span class="av" aria-hidden="true">${n.split(" ").map(w=>w[0]).join("")}</span><span><b>${esc(n)}</b><span class="meta">${esc(s)} · ${d} · Booksy</span></span></figcaption></figure>`).join("");
+ $("rvtrack").innerHTML=RV.map(([n,d,s,t])=>`<figure class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span>${t?`<q>${esc(t)}</q>`:`<p class="mute rvonly">Left a 5-star rating</p>`}<figcaption class="who"><span class="av" aria-hidden="true">${n.split(" ").map(w=>w[0]).join("")}</span><span><b>${esc(n)}</b><span class="meta">${esc(s)} · ${d} · Booksy</span></span></figcaption></figure>`).join("");
  const tr=$("rvtrack"),step=()=>tr.querySelector(".rv").offsetWidth+16;
  $("rvp").onclick=()=>tr.scrollBy({left:-step(),behavior:"smooth"});$("rvn").onclick=()=>tr.scrollBy({left:step(),behavior:"smooth"});
  tr.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();$("rvn").click()}if(e.key==="ArrowLeft"){e.preventDefault();$("rvp").click()}};}
