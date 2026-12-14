@@ -65,7 +65,7 @@ const ES={
 "Over 30 years behind the chair.":"Más de 30 años detrás de la silla.","First clippers at 11.":"Primera máquina a los 11.","The craft.":"El oficio.","The culture.":"La cultura.","Bringing barbering back to the basics.":"Llevando la barbería de vuelta a lo básico.",
 "Master barber · Sir Cutz Barbershop":"Maestro barbero · Sir Cutz Barbershop","See the work":"Ver el trabajo","Explore my work":"Ver mi trabajo","Carlos Peguero, master barber, arms crossed in the shop":"Carlos Peguero, maestro barbero, de brazos cruzados en la barbería",
 // map / find the shop
-"Find the shop":"Encuentra la barbería","Get directions":"Cómo llegar","Phone:":"Teléfono:","Map of Sir Cutz Barbershop on East Woolbright Road":"Mapa de Sir Cutz Barbershop en East Woolbright Road",
+"Find the shop":"Encuentra la barbería","Get directions":"Cómo llegar","Google Maps":"Google Maps","Apple Maps":"Apple Maps","Phone:":"Teléfono:","Map of Sir Cutz Barbershop on East Woolbright Road":"Mapa de Sir Cutz Barbershop en East Woolbright Road",
 // haircuts page
 "The work":"El trabajo","Every cut here is by Carlos P. Filter by style, tap a photo to see it full size.":"Cada corte aquí es de Carlos P. Filtra por estilo y toca una foto para verla en grande.",
 "All Cuts":"Todos","Fades":"Fades","Beard Work":"Barba","Textured Cuts":"Con textura","Classic Styles":"Clásicos","Hot Towel Shaves":"Toalla caliente","Kids":"Niños","Seniors":"Mayores",

@@ -389,7 +389,8 @@ input{width:100%;min-height:48px;font:16px Inter;padding:0 14px;border-radius:10
 .total{font:700 34px Oswald,sans-serif;color:var(--pink)}
 .ok{display:none;margin-top:14px;padding:14px;border-radius:12px;background:rgba(18,214,208,.12);border:1px solid var(--teal)}
 .map{aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel2)}
-.map svg{width:100%;height:100%;display:block}
+.map iframe{width:100%;height:100%;display:block;border:0}
+html:not(.light) .map iframe{filter:invert(.92) hue-rotate(180deg) saturate(.8) contrast(.95)}
 .partner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start;border-radius:24px;padding:clamp(22px,4vw,44px);border:1.5px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,var(--teal),var(--purple)) border-box}
 @media(max-width:800px){.partner{grid-template-columns:1fr}}
 .ticks{list-style:none;padding:0;margin:18px 0;display:grid;gap:8px}.ticks li{padding-left:28px;position:relative}.ticks li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--violet);color:#fff;font-size:12px;display:grid;place-items:center}
@@ -597,21 +598,12 @@ footer .row{justify-content:center;margin:12px 0 16px}
     <p class="eyebrow" style="color:var(--teal)">Find the shop</p>
     <h2>Pull up to Sir Cutz</h2>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-      <div class="map"><svg viewBox="0 0 320 180" aria-label="Map of Sir Cutz Barbershop on East Woolbright Road">
-        <rect width="320" height="180" fill="var(--panel2)"/>
-        <g stroke="var(--line)" stroke-width="10"><path d="M0 70H320"/><path d="M90 0V180"/><path d="M230 0V180"/></g>
-        <path d="M0 70H320" stroke="var(--teal)" stroke-width="4" opacity=".7"/>
-        <text x="12" y="62" font-size="10" fill="var(--mute)" font-family="Inter">E Woolbright Rd</text>
-        <circle cx="160" cy="70" r="22" fill="var(--purple)" opacity=".25"/>
-        <path d="M160 50c-9 0-15 7-15 15 0 11 15 25 15 25s15-14 15-25c0-8-6-15-15-15z" fill="#8B35D6" stroke="#fff" stroke-width="1.5"/>
-        <circle cx="160" cy="65" r="5" fill="#fff"/>
-        <text x="160" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="Inter">Sir Cutz Barbershop</text>
-      </svg></div>
+      <div class="map"><iframe src="https://maps.google.com/maps?q=Sir+Cutz+Barbershop,+558+E+Woolbright+Rd,+Boynton+Beach,+FL+33435&amp;z=15&amp;output=embed" title="Map of Sir Cutz Barbershop on East Woolbright Road" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
       <div class="card">
         <h3>Sir Cutz Barbershop</h3>
         <p>558 E Woolbright Rd<br>Boynton Beach, FL 33435</p>
         <p>Phone: <a href="tel:5615096635">561-509-6635</a></p>
-        <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=558+E+Woolbright+Rd+Boynton+Beach+FL+33435">Get directions</a></div>
+        <div class="row"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sir+Cutz+Barbershop+558+E+Woolbright+Rd+Boynton+Beach+FL+33435" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost" href="https://maps.apple.com/?daddr=558+E+Woolbright+Rd,+Boynton+Beach,+FL+33435&amp;q=Sir+Cutz+Barbershop" target="_blank" rel="noopener">Apple Maps</a></div>
       </div>
     </div>
   </div>
