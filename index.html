@@ -53,8 +53,9 @@ header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);bac
 .mode{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:18px;flex:none}
 .tabs,.sheet,.scrim{display:none}
 .navbook{white-space:nowrap}
+@media(max-width:360px){.nav .lang{display:none}}
 @media(max-width:1380px){.who{display:none}}
-@media(max-width:1000px){.links,.nav .navbook{display:none}.nav .mode{margin-left:auto}
+@media(max-width:1000px){.links{display:none}.nav .mode{margin-left:auto}.nav .navbook{margin-left:auto;padding:0 14px;min-height:40px;font-size:13px;box-shadow:0 0 18px rgba(139,53,214,.45)}.nav .navbook~.mode{margin-left:0}
 /* phone tab bar: five equal slots, Book raised in the thumb zone, the rest in a More sheet */
 :root{--tabh:64px;--sb:env(safe-area-inset-bottom,0px)}
 body{padding-bottom:calc(var(--tabh) + var(--sb) + 16px)}
@@ -387,6 +388,7 @@ input{width:100%;min-height:48px;font:16px Inter;padding:0 14px;border-radius:10
 .summary{position:sticky;top:90px}
 .summary dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 16px}
 .summary dt{color:var(--mute)}.summary dd{margin:0;text-align:right;font-weight:600}
+.bproof{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.bproof .bp-top{margin:0 0 8px;font-size:14px}.bproof .stars{font-size:14px;color:#F5B33A!important}.bproof figure{margin:0 0 8px;min-height:4.2em;transition:opacity .4s}.bproof q{display:block;font-size:14px;line-height:1.45;quotes:"“" "”"}.bproof figcaption{font-size:12px;color:var(--mute);margin-top:4px}.bproof a{color:var(--teal);font-weight:600;text-decoration:none}
 .total{font:700 34px Oswald,sans-serif;color:var(--pink)}
 .ok{display:none;margin-top:14px;padding:14px;border-radius:12px;background:rgba(18,214,208,.12);border:1px solid var(--teal)}
 .map{aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel2)}
@@ -712,6 +714,7 @@ footer .row{justify-content:center;margin:12px 0 16px}
       <p class="small mute">Pay at the shop.</p>
       <a class="btn" style="width:100%" id="booksy" href="https://sircutz.booksy.com/k/">Book on Booksy ›</a>
       <p class="small mute" id="bnote" style="margin:10px 0 0">Opens Booksy, where you pick your day and time.</p>
+      <div class="bproof" id="bproof"><p class="bp-top"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0 on Booksy</b> <span class="mute">· 568 reviews</span></p><figure id="bpq" aria-live="polite"></figure><a class="small" href="#home" id="bpall">Read more reviews ›</a></div>
     </aside>
   </div>
 </div><div class="band" id="rebook" style="padding-top:0"><div class="rbk"><div class="rbk-in">
@@ -1143,6 +1146,10 @@ quiz();
  ["Rene L.","Jun 2025","Men's Haircut","Place is filled with great barbers in a great environment that's stylish and clean!"]];
  const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  $("rvtrack").innerHTML=RV.map(([n,d,s,t])=>`<figure class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span>${t?`<q>${esc(t)}</q>`:`<p class="mute rvonly">Left a 5-star rating</p>`}<figcaption class="who"><span class="av" aria-hidden="true">${n.split(" ").map(w=>w[0]).join("")}</span><span><b>${esc(n)}</b><span class="meta">${esc(s)} · ${d} · Booksy</span></span></figcaption></figure>`).join("");
+ {const short=RV.filter(r=>r[3]&&r[3].length<=140),q=$("bpq");let k=0;
+  const show=()=>{const [n,d,sv,t]=short[k%short.length];q.innerHTML=`<q>${esc(t)}</q><figcaption>${esc(n)} · ${esc(sv)} · ${d}</figcaption>`};
+  if(q&&short.length){show();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(document.hidden||!q.offsetParent)return;q.style.opacity=0;setTimeout(()=>{k++;show();q.style.opacity=1},400)},6000)}
+  const ra=$("bpall");if(ra)ra.onclick=e=>{e.preventDefault();location.hash="#home";setTimeout(()=>document.getElementById("reviews").scrollIntoView({behavior:"smooth"}),120)}}
  const tr=$("rvtrack"),step=()=>tr.querySelector(".rv").offsetWidth+16;
  $("rvp").onclick=()=>tr.scrollBy({left:-step(),behavior:"smooth"});$("rvn").onclick=()=>tr.scrollBy({left:step(),behavior:"smooth"});
  tr.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();$("rvn").click()}if(e.key==="ArrowLeft"){e.preventDefault();$("rvp").click()}};}
