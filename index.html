@@ -1008,7 +1008,7 @@ quiz();
   {g:"Highlights from “Should You Cut Kids?”",src:"audio/impact.mp3",title:"Make an Impact on a Client Every Day",label:"06",meta:"1:52",yt:null},
   {g:"Short clips",src:"audio/social-media.mp3",title:"Social Media Is Ruining Barbering",label:"Clip",meta:"1:52",yt:null},
   {g:"Short clips",src:"audio/master-barber-pt2.mp3",title:"Becoming a Master Barber, Part 2",label:"Clip",meta:"December 2024 · 1:00 · What it takes to become a master barber",yt:"https://www.youtube.com/watch?v=BQB36bVdI-o"}];
- const cv=$("viz"),ctx=cv.getContext("2d");let analyser=null,data=null,t=0,cur=0,ac=null;
+ const cv=$("viz"),ctx=cv.getContext("2d");let analyser=null,data=null,t=0,cur=0,ac=null,an2=null,fd=null;
  const audio=new Audio();audio.preload="none";
  const N=48,cols=["#12D6D0","#245BFF","#8B35D6","#E15BE0"];
  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1019,13 +1019,48 @@ quiz();
  let vs="bars";try{vs=localStorage.getItem("pc-viz")||"bars"}catch(e){}
  const GN=128,disp=new Float32Array(GN),parts=[];
  const playing=()=>analyser&&!audio.paused;
+ // "Bars": universal spectrum — works with any audio (music, podcast, voiceover).
+ // Easy to swap: SPEC_COLORS runs low → high frequency (gold → white would be ["#D4A017","#FFE9A8","#FFFFFF"]).
+ const SPEC_COLORS=["#12D6D0","#245BFF","#8B35D6","#E15BE0"],SPEC_BANDS=64,SPEC_RANGE_DB=48,SPEC_REST=0.035;
+ const sp={lv:new Float32Array(SPEC_BANDS),pk:new Float32Array(SPEC_BANDS),pv:new Float32Array(SPEC_BANDS),hold:new Uint8Array(SPEC_BANDS),ceil:-50,speech:0.5,bassAvg:0,kick:0,since:99};
+ function spectrum(nb){ // fills sp.lv / sp.pk for nb bands; returns false while silent
+  an2.getFloatFrequencyData(fd);const hz=ac.sampleRate/an2.fftSize,P=db=>Math.pow(10,db/10);
+  const binE=(f0,f1)=>{let k0=Math.max(1,Math.floor(f0/hz)),k1=Math.max(k0+1,Math.ceil(f1/hz)),s=0;for(let k=k0;k<k1&&k<fd.length;k++)s+=P(fd[k]);return s/(k1-k0)};
+  // speech or music? music carries energy below 80 Hz and above 8 kHz, a voice mostly doesn't
+  const inE=binE(80,8000)*7920,outE=binE(40,80)*40+binE(8000,16000)*8000,tot=inE+outE,loud=10*Math.log10(tot/7960+1e-20);
+  if(loud>-80){const tgt=outE/(tot+1e-20)<0.06?1:0;sp.speech+=(tgt-sp.speech)*0.015}
+  const fmin=40+40*sp.speech,fmax=16000-8000*sp.speech;
+  // kick drum: sudden jump in 40–120 Hz energy (music only)
+  const bass=binE(40,120);sp.since++;
+  if(sp.speech<0.5&&bass>sp.bassAvg*1.8&&sp.since>9&&loud>-70){sp.kick=1;sp.since=0}
+  sp.bassAvg+=(bass-sp.bassAvg)*0.08;sp.kick*=0.86;
+  // log-spaced bands, gentle tilt so highs move as much as lows
+  const raw=new Float32Array(nb);let mx=-200;
+  for(let b=0;b<nb;b++){const f0=fmin*Math.pow(fmax/fmin,b/nb),f1=fmin*Math.pow(fmax/fmin,(b+1)/nb);
+   const d=10*Math.log10(binE(f0,f1)+1e-20)+3*Math.log2(Math.sqrt(f0*f1)/1000);raw[b]=d;if(d>mx)mx=d}
+  // auto loudness: ceiling follows the loudest recent moment and eases down slowly, so quiet and loud files both fill the bars
+  sp.ceil=mx>sp.ceil?sp.ceil+(mx-sp.ceil)*0.5:Math.max(-75,sp.ceil-0.015);
+  const silent=loud<-85;
+  for(let b=0;b<nb;b++){
+   let v=silent?0:Math.min(1,Math.max(0,(raw[b]-(sp.ceil-SPEC_RANGE_DB))/SPEC_RANGE_DB));v=Math.pow(v,1.5);
+   sp.lv[b]+=v>sp.lv[b]?(v-sp.lv[b])*0.7:(v-sp.lv[b])*0.1; // fast attack, slow release
+   if(sp.lv[b]>=sp.pk[b]){sp.pk[b]=sp.lv[b];sp.hold[b]=22;sp.pv[b]=0}
+   else if(sp.hold[b])sp.hold[b]--;else{sp.pv[b]+=0.0007;sp.pk[b]=Math.max(sp.lv[b],sp.pk[b]-sp.pv[b])}} // peak cap holds, then drifts down
+  return !silent}
  function bars(W,H){
-  const g=ctx.createLinearGradient(0,0,W,0);cols.forEach((c,i)=>g.addColorStop(i/3,c));ctx.fillStyle=g;const lt0=document.documentElement.classList.contains("light");ctx.shadowColor=lt0?"rgba(139,53,214,.4)":"#8B35D6";ctx.shadowBlur=lt0?8:12;
-  const bw=W/N;
-  for(let i=0;i<N;i++){let v;
-   if(playing())v=data[2+Math.floor(Math.pow(i/N,1.5)*data.length*0.5)]/255;
+  const lt0=document.documentElement.classList.contains("light"),live=playing()&&an2;
+  const nb=W<560?SPEC_BANDS/2:SPEC_BANDS;if(live)spectrum(nb);
+  const g=ctx.createLinearGradient(0,0,W,0),n=SPEC_COLORS.length-1;
+  SPEC_COLORS.forEach((c,i)=>{g.addColorStop(0.5-0.5*i/n,c);g.addColorStop(0.5+0.5*i/n,c)});
+  ctx.fillStyle=g;ctx.shadowColor=lt0?"rgba(139,53,214,.4)":"#8B35D6";ctx.shadowBlur=lt0?8:12;
+  const gap=Math.min(W*0.3,(pulse.offsetWidth||0)*0.5+6),bw=(W/2-gap)/nb,mid=W/2,amp=H*0.9*(1+sp.kick*(1-sp.speech)*0.08);
+  for(let i=0;i<nb;i++){let v,p=0;
+   if(live){v=SPEC_REST+sp.lv[i]*(1-SPEC_REST);p=SPEC_REST+sp.pk[i]*(1-SPEC_REST)}
    else v=still?0.08:0.06+0.05*(Math.sin(t*0.03+i*0.45)+1)/2;
-   const bh=Math.max(3,v*H*0.95);ctx.fillRect(i*bw+bw*0.2,(H-bh)/2,bw*0.6,bh)}}
+   const bh=Math.max(3,v*amp),y=(H-bh)/2,w=bw*0.62,o=bw*0.19;
+   ctx.fillRect(mid+gap+i*bw+o,y,w,bh);ctx.fillRect(mid-gap-(i+1)*bw+o,y,w,bh);
+   if(live&&p>v+0.02){const ph=Math.max(3,p*amp),py=(H-ph)/2;ctx.save();ctx.shadowBlur=0;ctx.fillStyle=lt0?"rgba(139,53,214,.85)":"rgba(245,245,247,.9)";
+    for(const x of[mid+gap+i*bw+o,mid-gap-(i+1)*bw+o]){ctx.fillRect(x,py-1,w,2);ctx.fillRect(x,H-py-1,w,2)}ctx.restore()}}}
  // "Glow line": thin baseline of many bars that swell into soft mounds, with bloom, reflection and drifting sparks
  function glow(W,H){
   const base=H*0.72,bw=W/GN;
@@ -1059,7 +1094,7 @@ quiz();
   if(W){const d=devicePixelRatio||1;if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
    if(analyser)analyser.getByteFrequencyData(data);
    vs==="glow"?glow(W,H):bars(W,H);
-   let lv=0;if(playing()){let s=0;for(let k=2;k<24;k++)s+=data[k];lv=Math.min(1,Math.max(0,(s/22/255-0.25)*1.8))}
+   let lv=0;if(playing()){let s=0;for(let k=2;k<24;k++)s+=data[k];lv=Math.min(1,Math.max(0,(s/22/255-0.25)*1.8));if(vs==="bars")lv=Math.max(lv,sp.kick*(1-sp.speech))}
    else if(!still)lv=0.06*(Math.sin(t*0.04)+1)/2;
    L+=(lv-L)*(lv>L?0.5:0.15);
    pulse.style.transform=`scale(${(1+L*0.28).toFixed(3)})`;
@@ -1073,7 +1108,8 @@ quiz();
   document.querySelectorAll("[data-ep]").forEach(el=>{const on=+el.dataset.ep===cur;el.classList.toggle("on",on);el.querySelector(".eplay path").setAttribute("d",on&&!audio.paused?PAUSE:PLAY)})}
  function load(i){cur=i;audio.src=EPISODES[i].src;$("pprog").style.width="0";$("ptime").textContent=EPISODES[i].meta.split(" · ").slice(0,2).join(" · ")+" · Tap play to listen"}
  function toggle(){
-  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaElementSource(audio);analyser=ac.createAnalyser();analyser.fftSize=512;analyser.smoothingTimeConstant=0.7;data=new Uint8Array(analyser.frequencyBinCount);src.connect(analyser);analyser.connect(ac.destination)}
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaElementSource(audio);analyser=ac.createAnalyser();analyser.fftSize=512;analyser.smoothingTimeConstant=0.7;data=new Uint8Array(analyser.frequencyBinCount);src.connect(analyser);analyser.connect(ac.destination);
+   an2=ac.createAnalyser();an2.fftSize=4096;an2.smoothingTimeConstant=0;an2.minDecibels=-110;an2.maxDecibels=-10;fd=new Float32Array(an2.frequencyBinCount);src.connect(an2)}
   if(ac.state==="suspended")ac.resume();
   if(audio.paused)audio.play().catch(()=>{$("ptime").textContent="Tap play again to listen"});else audio.pause()}
  audio.onplay=()=>{ui();kick()};audio.onpause=ui;
