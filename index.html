@@ -306,6 +306,12 @@ body.fslock{overflow:hidden}
 .hrs-note{margin-top:12px;padding:10px 14px;border-radius:12px;border:1px solid #8B35D6;background:rgba(139,53,214,.14);font-size:14px}
 .hrs-foot{margin:14px 0 0;color:#A9A7BC;font-size:13px}
 .hrs-foot a{color:#12D6D0}
+.today-band{padding-top:clamp(14px,3vw,24px);padding-bottom:0}
+.today{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:18px;border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,#12D6D0,#245BFF,#8B35D6) border-box;box-shadow:0 0 26px rgba(139,53,214,.22)}
+.today .hrs-now{color:var(--ink);border-color:var(--line)}.today .hrs-now.open i{background:#12D6D0;box-shadow:0 0 10px #12D6D0}
+.tdy-s{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.tdy-s b{font:600 15px Inter}
+.tdy-a{display:flex;flex-direction:column;gap:8px}.tdy-link{color:var(--teal);font-weight:600;text-decoration:none}
+@media(max-width:600px){.today .row .btn{flex:1 1 auto;text-align:center}}
 /* instagram feed + leave a review */
 .igf-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
 .igf-who{display:flex;align-items:center;gap:12px}
@@ -529,6 +535,11 @@ footer .row{justify-content:center;margin:12px 0 16px}
       if(h.v){var v=document.createElement("video");v.src=h.v;v.poster=h.src;v.autoplay=v.muted=v.loop=v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("aria-label",h.alt);v.style.objectPosition=h.pos;ph.replaceChild(v,im);}
       else{im.src=h.src;im.alt=h.alt;im.style.objectPosition=h.pos;}})();</script>
   </div>
+  <div class="band today-band"><div class="today" id="todayStrip">
+    <div class="tdy-s"><span class="hrs-now" id="tdyNow"><i></i><span>Checking hours…</span></span><b id="tdyHrs"></b><span class="mute small" id="tdyNext"></span></div>
+    <div class="tdy-a"><span class="mute small">Sir Cutz Barbershop · 558 E Woolbright Rd, Boynton Beach</span>
+      <div class="row" style="margin:0"><a class="btn sm" id="tdyDir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sir+Cutz+Barbershop+558+E+Woolbright+Rd+Boynton+Beach+FL+33435" target="_blank" rel="noopener">Directions ›</a><a class="btn ghost sm" href="tel:+15615096635">Call the shop</a></div><a class="small tdy-link" href="#book" id="tdyAll">See all hours ›</a></div>
+  </div></div>
   <div class="band reveal">
     <p class="eyebrow" style="color:var(--teal)">Services &amp; prices</p>
     <h2>Pick your cut</h2>
@@ -1224,8 +1235,16 @@ function render(){
   document.getElementById("hrsNextDates").textContent=fmt(next)+" – "+fmt(next+6*864e5);
   document.getElementById("hrsNext").innerHTML=nx.map(d=>`<div><b>${d.name.slice(0,3)}</b><span>${d.off||d.h?"Closed*":rng(d.r)}</span></div>`).join("");
   document.getElementById("hrsNote").innerHTML=nx.filter(d=>d.off||d.h).map(d=>`<div class="hrs-note">* Closed ${d.name}, ${fmt(d.t)}: ${d.h?d.h:"Carlos takes the first Monday of every month off"}.</div>`).join("");
+  // home page "is he in today?" strip
+  const tn=document.getElementById("tdyNow");if(tn){
+   tn.classList.toggle("open",!!open);tn.lastElementChild.textContent=st.lastElementChild.textContent;
+   document.getElementById("tdyHrs").textContent=td?"Today "+rng(td):"Closed today"+(cur[dow].h?" for "+cur[dow].h:cur[dow].off?" (first-Monday day off)":"");
+   let nxt="";if(!open&&!(td&&n.mins<td[0]*60)){const all=cur.concat(nx);for(let i=dow+1;i<all.length;i++)if(all[i].r){nxt="Back "+(i===dow+1?"tomorrow":all[i].name)+" at "+h12(all[i].r[0]);break}}
+   document.getElementById("tdyNext").textContent=nxt}
 }
-render();setInterval(render,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
+render();setInterval(render,60000);
+{const dir=document.getElementById("tdyDir");if(dir&&/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&("ontouchend" in document||/iPhone|iPad/.test(navigator.userAgent)))dir.href="https://maps.apple.com/?daddr=558+E+Woolbright+Rd,+Boynton+Beach,+FL+33435&q=Sir+Cutz+Barbershop";
+ const ah=document.getElementById("tdyAll");if(ah)ah.onclick=e=>{e.preventDefault();location.hash="#book";setTimeout(()=>{const h=document.querySelector(".hrs");if(h)h.scrollIntoView({behavior:"smooth",block:"start"})},120)}}document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
 })();
 
 // Instagram feed: shows the latest posts once a Behold feed is connected (paste its ID below);
