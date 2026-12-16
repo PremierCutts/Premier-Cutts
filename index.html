@@ -282,7 +282,7 @@ body.fslock{overflow:hidden}
 .meet img{width:100%;border-radius:20px;display:block;box-shadow:0 0 0 1px var(--line),0 0 40px rgba(139,53,214,.3)}
 @media(max-width:700px){.meet{grid-template-columns:1fr}}
 /* this week's hours (auto-switching A/B weeks, Florida time) */
-.hrs{position:relative;border-radius:20px;padding:2px;background:linear-gradient(120deg,#12D6D0,#245BFF,#8B35D6);box-shadow:0 0 34px rgba(139,53,214,.28)}
+.hrs{scroll-margin-top:96px;position:relative;border-radius:20px;padding:2px;background:linear-gradient(120deg,#12D6D0,#245BFF,#8B35D6);box-shadow:0 0 34px rgba(139,53,214,.28)}
 .hrs-in{border-radius:18px;background:#090B12;color:#F5F5F7;padding:clamp(18px,3vw,30px)}
 .hrs-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
 .hrs-top h2{margin:0}.hrs .eyebrow{color:#12D6D0}
@@ -703,14 +703,7 @@ footer .row{justify-content:center;margin:12px 0 16px}
 </div></section>
 
 <!-- BOOK -->
-<section class="page" id="p-book"><div class="band" id="hours" style="padding-bottom:0">
-  <div class="hrs"><div class="hrs-in">
-    <div class="hrs-top"><div><p class="eyebrow">Sir Cutz Barbershop · Boynton Beach</p><h2>This week's hours</h2><p class="hrs-dates" id="hrsDates"></p></div><span class="hrs-now" id="hrsNow" aria-live="polite"><i></i><span></span></span></div>
-    <ul id="hrsList"></ul>
-    <div class="hrs-next"><h3>Next week</h3><p class="hrs-dates" id="hrsNextDates" style="margin:0"></p><div class="grid2" id="hrsNext"></div><div id="hrsNote"></div></div>
-    <p class="hrs-foot">Hours in Florida time. Live openings are on <a href="https://sircutz.booksy.com/k/">Booksy</a>.</p>
-  </div></div>
-</div><div class="band">
+<section class="page" id="p-book"><div class="band">
   <h1>Book a cut</h1>
   <p class="mute" style="max-width:560px">Booking is through Booksy at Sir Cutz Barbershop. Pick your service here, then choose your day and time with Carlos on Booksy.</p>
   <div class="book">
@@ -728,6 +721,13 @@ footer .row{justify-content:center;margin:12px 0 16px}
       <div class="bproof" id="bproof"><p class="bp-top"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0 on Booksy</b> <span class="mute">· 568 reviews</span></p><figure id="bpq" aria-live="polite"></figure><a class="small" href="#home" id="bpall">Read more reviews ›</a></div>
     </aside>
   </div>
+</div><div class="band" id="hours" style="padding-top:0">
+  <div class="hrs"><div class="hrs-in">
+    <div class="hrs-top"><div><p class="eyebrow">Sir Cutz Barbershop · Boynton Beach</p><h2>This week's hours</h2><p class="hrs-dates" id="hrsDates"></p></div><span class="hrs-now" id="hrsNow" aria-live="polite"><i></i><span></span></span></div>
+    <ul id="hrsList"></ul>
+    <div class="hrs-next"><h3>Next week</h3><p class="hrs-dates" id="hrsNextDates" style="margin:0"></p><div class="grid2" id="hrsNext"></div><div id="hrsNote"></div></div>
+    <p class="hrs-foot">Hours in Florida time. Live openings are on <a href="https://sircutz.booksy.com/k/">Booksy</a>.</p>
+  </div></div>
 </div><div class="band" id="rebook" style="padding-top:0"><div class="rbk"><div class="rbk-in">
     <p class="eyebrow" style="color:var(--teal);margin:0">Stay sharp</p>
     <h2>When should I come back?</h2>
