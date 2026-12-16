@@ -54,10 +54,12 @@ header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);bac
 .links a.on{color:var(--ink);border-color:var(--violet)}
 .mode{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:18px;flex:none}
 .tabs,.sheet,.scrim{display:none}
-.navbook{white-space:nowrap}
+.navbook{white-space:nowrap}.navtools{display:contents}
+@media(max-width:400px){.nav{gap:6px!important;padding-left:12px!important;padding-right:12px!important}.nav .logo img{height:38px}.nav .navbook{padding:0 10px!important;font-size:11.5px!important;letter-spacing:.04em!important}.navtools{gap:6px!important}.navtools .mode{width:40px;height:40px}}
+@media(max-width:340px){.nav .logo img{height:32px}.nav .navbook{padding:0 8px!important;font-size:10.5px!important}}
 @media(max-width:360px){.nav .lang{display:none}}
 @media(max-width:1380px){.who{display:none}}
-@media(max-width:1000px){.links{display:none}.nav .mode{margin-left:auto}.nav .navbook{margin:0 auto;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:0 14px;min-height:40px;font-size:13px;box-shadow:0 0 18px rgba(139,53,214,.45)}.nav .navbook~.mode{margin-left:0}
+@media(max-width:1000px){.links{display:none}.nav .mode{margin-left:auto}.nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}.nav .logo{grid-column:2;grid-row:1;justify-self:center}.navtools{display:flex;gap:8px;grid-column:1;grid-row:1;justify-self:start}.navtools .mode{margin-left:0!important}.nav .navbook{grid-column:3;grid-row:1;justify-self:end;margin:0;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:0 14px;min-height:40px;font-size:13px;box-shadow:0 0 18px rgba(139,53,214,.45)}.nav .navbook~.mode{margin-left:0}
 /* phone tab bar: five equal slots, Book raised in the thumb zone, the rest in a More sheet */
 :root{--tabh:64px;--sb:env(safe-area-inset-bottom,0px)}
 body{padding-bottom:calc(var(--tabh) + var(--sb) + 16px)}
@@ -502,8 +504,8 @@ footer .row{justify-content:center;margin:12px 0 16px}
   <a class="logo" href="#home" aria-label="Premier Cutts home"><img class="ln" src="logo-night.png?v=2" alt="Premier Cutts"><img class="ld" src="logo-day.png?v=2" alt="Premier Cutts"><span class="who"><i>Master barber · Content creator</i><b>Carlos Peguero</b></span></a>
   <div class="links" id="links"></div>
   <a class="btn sm navbook" href="#book">Book a cut</a>
-  <button class="mode lang" id="lang" type="button" aria-label="Cambiar a español" data-noi18n>ES</button>
-  <button class="mode" id="mode" aria-label="Switch day or night theme">☀</button>
+  <div class="navtools"><button class="mode lang" id="lang" type="button" aria-label="Cambiar a español" data-noi18n>ES</button>
+  <button class="mode" id="mode" aria-label="Switch day or night theme">☀</button></div>
 </nav></header>
 <div class="scrim" id="scrim"></div>
 <nav class="sheet" id="sheet" aria-label="More pages"></nav>
